@@ -1,6 +1,7 @@
 import { loadSettings } from './storage.js';
 import { COUNTRIES } from './data.js';
 import { createEmptyState } from './nav.js';
+import { t } from './i18n.js';
 
 const RUSSIAN_ALPHABET = [
   'А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ё', 'Ж', 'З', 'И', 'Й',
@@ -24,12 +25,13 @@ export function renderAlphabet() {
   if (!forwardContainer || !reverseContainer) return;
 
   const settings = loadSettings();
+  const lang = settings.lang || 'ru';
   const country = COUNTRIES[settings.country];
   forwardContainer.textContent = '';
   reverseContainer.textContent = '';
 
   if (!country) {
-    const emptyState = createEmptyState('Страна не найдена');
+    const emptyState = createEmptyState(t(lang, 'alphabet.notFound'));
     emptyState.className = 'alert alert-secondary';
     forwardContainer.append(emptyState);
     return;
@@ -39,8 +41,8 @@ export function renderAlphabet() {
     ? RUSSIAN_ALPHABET
     : country.letters;
 
-  forwardContainer.append(createAlphabetBlock('Прямой порядок', letters, country.letterValues));
-  reverseContainer.append(createAlphabetBlock('Обратный порядок', letters.slice().reverse(), country.letterValues));
+  forwardContainer.append(createAlphabetBlock(t(lang, 'alphabet.forward'), letters, country.letterValues));
+  reverseContainer.append(createAlphabetBlock(t(lang, 'alphabet.reverse'), letters.slice().reverse(), country.letterValues));
 }
 
 function createAlphabetBlock(title, letters, letterValues) {

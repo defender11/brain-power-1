@@ -15,26 +15,26 @@
     <nav class="app-nav" aria-label="Основная навигация">
       <button class="btn nav__tab nav__tab--active" type="button" data-section="game">
         <i class="bi bi-lightning-charge-fill nav__icon" aria-hidden="true"></i>
-        <span class="nav__label">Играть</span>
+        <span class="nav__label" data-i18n="nav.game">Играть</span>
       </button>
       <button class="btn nav__tab" type="button" data-section="settings">
         <i class="bi bi-sliders2 nav__icon" aria-hidden="true"></i>
-        <span class="nav__label">Настройки</span>
+        <span class="nav__label" data-i18n="nav.settings">Настройки</span>
       </button>
       <button class="btn nav__tab" type="button" data-section="stats">
         <i class="bi bi-bar-chart-line-fill nav__icon" aria-hidden="true"></i>
-        <span class="nav__label">Статистика</span>
+        <span class="nav__label" data-i18n="nav.stats">Статистика</span>
       </button>
       <button class="btn nav__tab" type="button" data-section="alphabet">
         <i class="bi bi-type nav__icon" aria-hidden="true"></i>
-        <span class="nav__label">Алфавит</span>
+        <span class="nav__label" data-i18n="nav.alphabet">Алфавит</span>
       </button>
     </nav>
 
     <main class="app-main">
       <div class="game-header d-flex justify-content-between align-items-center w-100 gap-3">
         <div id="clock-display" class="fw-bold font-monospace text-body-secondary"></div>
-        <select id="country-select" class="form-select form-select-sm w-auto" aria-label="Выбор страны">
+        <select id="lang-select" class="form-select form-select-sm w-auto" aria-label="Interface language">
           <option value="ru">🇷🇺 RU</option>
           <option value="en">🇬🇧 EN</option>
         </select>
@@ -43,7 +43,7 @@
         <div class="hero text-center">
           <span class="hero__eyebrow">Focus Mode</span>
           <h1 id="game-title" class="hero__title">Brain Power</h1>
-          <p class="hero__lead">Складывай цифры и значения букв без пауз и лишнего шума.</p>
+          <p class="hero__lead" data-i18n="game.lead">Складывай цифры и значения букв без пауз и лишнего шума.</p>
         </div>
         <div class="focus-card">
           <div class="d-flex justify-content-end mb-3">
@@ -57,18 +57,20 @@
           </div>
           <div id="timer-display" class="display-6 fw-bold text-center" style="display: none;"></div>
           <div class="input-group input-group-lg answer" style="display: none;">
-            <input id="answer-input" class="form-control text-center fw-bold" type="text" inputmode="numeric" autocomplete="off" placeholder="Ответ" aria-label="Введите сумму цифр и букв номера">
-            <button id="submit-btn" class="btn btn-primary" type="button">Проверить</button>
+            <input id="answer-input" class="form-control text-center fw-bold" type="text" inputmode="numeric" autocomplete="off"
+              placeholder="Ответ" aria-label="Введите сумму цифр и букв номера"
+              data-i18n-ph="game.placeholder">
+            <button id="submit-btn" class="btn btn-primary" type="button" data-i18n="game.check">Проверить</button>
           </div>
           <div id="result-message" class="fw-bold text-center" role="status" aria-live="polite"></div>
           <button id="start-btn" class="btn btn-primary btn-lg w-100 mt-2" type="button">
-            <i class="bi bi-play-fill me-2" aria-hidden="true"></i>Начать игру
+            <i class="bi bi-play-fill me-2" aria-hidden="true"></i><span data-i18n="game.start">Начать игру</span>
           </button>
         </div>
         <div class="focus-tips w-100">
           <div class="game-hint">
             <span class="game-hint__icon" aria-hidden="true"><i class="bi bi-calculator"></i></span>
-            <p class="game-hint__text mb-0">
+            <p class="game-hint__text mb-0" data-i18n="game.hint" data-i18n-html>
               <strong>Сумма = 3 цифры номера + значения букв.</strong> Регион не считается. Пример: А123ВС → 1 + 2 + 3 + 1 + 3 + 19 = 29.
             </p>
           </div>
@@ -78,13 +80,13 @@
       <section id="settings" class="container section" aria-labelledby="settings-title" hidden>
         <div class="section-heading">
           <span class="section-heading__eyebrow">Control</span>
-          <h1 id="settings-title" class="section-heading__title">Настройки</h1>
-          <p class="section-heading__text">Собери свой режим тренировки и сразу вернись в раунд.</p>
+          <h1 id="settings-title" class="section-heading__title" data-i18n="settings.title">Настройки</h1>
+          <p class="section-heading__text" data-i18n="settings.lead">Собери свой режим тренировки и сразу вернись в раунд.</p>
         </div>
         <form id="settings-form" class="row g-3 settings-grid">
           <div class="col-12 col-md-6">
             <div class="panel h-100">
-              <label class="form-label" for="input-timer">Таймер</label>
+              <label class="form-label" for="input-timer" data-i18n="settings.timer">Таймер</label>
               <input id="input-timer" class="form-control" data-key="timer" type="number" min="5" max="60" step="5">
             </div>
           </div>
@@ -93,74 +95,65 @@
             <div class="panel h-100">
               <div class="form-check form-switch">
                 <input id="input-show-letter-values" class="form-check-input" data-key="showLetterValues" type="checkbox">
-                <label class="form-check-label" for="input-show-letter-values">Показывать номера алфавита</label>
+                <label class="form-check-label" for="input-show-letter-values" data-i18n="settings.showLetterValues">Показывать номера алфавита</label>
               </div>
             </div>
           </div>
 
           <div class="col-12 col-md-6">
             <div class="panel h-100">
-              <label class="form-label" for="input-country">Страна</label>
-              <select id="input-country" class="form-select" data-key="country">
-                <option value="ru">Россия</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6">
-            <div class="panel h-100">
-              <label class="form-label" for="input-on-correct">Если верно</label>
+              <label class="form-label" for="input-on-correct" data-i18n="settings.onCorrect">Если верно</label>
               <select id="input-on-correct" class="form-select" data-key="onCorrect">
-                <option value="next">Сразу следующий</option>
-                <option value="show-result">Показать результат</option>
-                <option value="wait">Ждать кнопку</option>
+                <option value="next" data-i18n="settings.onCorrect_next">Сразу следующий</option>
+                <option value="show-result" data-i18n="settings.onCorrect_showResult">Показать результат</option>
+                <option value="wait" data-i18n="settings.onCorrect_wait">Ждать кнопку</option>
               </select>
             </div>
           </div>
 
           <div class="col-12 col-md-6">
             <div class="panel h-100">
-              <label class="form-label" for="input-on-wrong">Если ошибка</label>
+              <label class="form-label" for="input-on-wrong" data-i18n="settings.onWrong">Если ошибка</label>
               <select id="input-on-wrong" class="form-select" data-key="onWrong">
-                <option value="show-answer">Показать ответ</option>
-                <option value="next">Следующий</option>
-                <option value="retry">Ещё попытка</option>
+                <option value="show-answer" data-i18n="settings.onWrong_showAnswer">Показать ответ</option>
+                <option value="next" data-i18n="settings.onWrong_next">Следующий</option>
+                <option value="retry" data-i18n="settings.onWrong_retry">Ещё попытка</option>
               </select>
             </div>
           </div>
 
           <div class="col-12 col-md-6">
             <div class="panel h-100">
-              <label class="form-label" for="input-region-mode">Регион</label>
+              <label class="form-label" for="input-region-mode" data-i18n="settings.regionMode">Регион</label>
               <select id="input-region-mode" class="form-select" data-key="regionMode">
-                <option value="real">Реальные коды РФ</option>
-                <option value="random">Случайные цифры</option>
+                <option value="real" data-i18n="settings.regionMode_real">Реальные коды РФ</option>
+                <option value="random" data-i18n="settings.regionMode_random">Случайные цифры</option>
               </select>
             </div>
           </div>
 
           <div class="col-12 col-md-6">
             <div class="panel h-100">
-              <label class="form-label" for="input-plate-style">Стиль номера</label>
+              <label class="form-label" for="input-plate-style" data-i18n="settings.plateStyle">Стиль номера</label>
               <select id="input-plate-style" class="form-select" data-key="plateStyle">
-                <option value="stylized">Стилизованный</option>
-                <option value="gost">По ГОСТу</option>
+                <option value="stylized" data-i18n="settings.plateStyle_stylized">Стилизованный</option>
+                <option value="gost" data-i18n="settings.plateStyle_gost">По ГОСТу</option>
               </select>
             </div>
           </div>
 
           <div class="col-12 col-md-6">
             <div class="panel h-100">
-              <label class="form-label" for="input-theme">Тема</label>
+              <label class="form-label" for="input-theme" data-i18n="settings.theme">Тема</label>
               <select id="input-theme" class="form-select" data-key="theme">
-                <option value="light">Светлая</option>
-                <option value="dark">Тёмная</option>
+                <option value="light" data-i18n="settings.theme_light">Светлая</option>
+                <option value="dark" data-i18n="settings.theme_dark">Тёмная</option>
               </select>
             </div>
           </div>
 
           <div class="col-12 d-flex justify-content-end">
-            <button class="btn btn-primary btn-lg px-4" type="submit">Сохранить</button>
+            <button class="btn btn-primary btn-lg px-4" type="submit" data-i18n="settings.save">Сохранить</button>
           </div>
         </form>
       </section>
@@ -168,23 +161,23 @@
       <section id="stats" class="container section" aria-labelledby="stats-title" hidden>
         <div class="section-heading">
           <span class="section-heading__eyebrow">Review</span>
-          <h1 id="stats-title" class="section-heading__title">Статистика</h1>
-          <p class="section-heading__text">Лента сессий и графики в одном экране без перегруза.</p>
+          <h1 id="stats-title" class="section-heading__title" data-i18n="stats.title">Статистика</h1>
+          <p class="section-heading__text" data-i18n="stats.lead">Лента сессий и графики в одном экране без перегруза.</p>
         </div>
         <div class="panel panel--soft">
           <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
             <div>
-              <h2 class="h5 mb-1">История и графики</h2>
-              <p class="text-body-secondary mb-0">Следи за ответами, временем и сериями по дням и месяцам.</p>
+              <h2 class="h5 mb-1" data-i18n="stats.historyTitle">История и графики</h2>
+              <p class="text-body-secondary mb-0" data-i18n="stats.historyLead">Следи за ответами, временем и сериями по дням и месяцам.</p>
             </div>
-            <button id="clear-stats-btn" class="btn btn-outline-danger btn-sm" type="button">Очистить</button>
+            <button id="clear-stats-btn" class="btn btn-outline-danger btn-sm" type="button" data-i18n="stats.clear">Очистить</button>
           </div>
           <ul class="nav nav-tabs mb-3" id="stats-tabs" role="tablist">
             <li class="nav-item" role="presentation">
-              <button id="stats-history-tab" class="nav-link active" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#stats-history-pane" aria-controls="stats-history-pane" aria-selected="true">История</button>
+              <button id="stats-history-tab" class="nav-link active" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#stats-history-pane" aria-controls="stats-history-pane" aria-selected="true" data-i18n="stats.tabHistory">История</button>
             </li>
             <li class="nav-item" role="presentation">
-              <button id="stats-charts-tab" class="nav-link" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#stats-charts-pane" aria-controls="stats-charts-pane" aria-selected="false">Графики</button>
+              <button id="stats-charts-tab" class="nav-link" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#stats-charts-pane" aria-controls="stats-charts-pane" aria-selected="false" data-i18n="stats.tabCharts">Графики</button>
             </li>
           </ul>
           <div class="tab-content" id="stats-tab-content">
@@ -196,7 +189,7 @@
                 <div class="col-12">
                   <div class="card chart-card">
                     <div class="card-body">
-                      <h6 class="card-title">По дням (7 дней)</h6>
+                      <h6 class="card-title" data-i18n="stats.daily">По дням (7 дней)</h6>
                       <canvas id="chart-daily"></canvas>
                     </div>
                   </div>
@@ -204,7 +197,7 @@
                 <div class="col-12">
                   <div class="card chart-card">
                     <div class="card-body">
-                      <h6 class="card-title">По месяцам (6 месяцев)</h6>
+                      <h6 class="card-title" data-i18n="stats.monthly">По месяцам (6 месяцев)</h6>
                       <canvas id="chart-monthly"></canvas>
                     </div>
                   </div>
@@ -218,8 +211,8 @@
       <section id="alphabet" class="container section" aria-labelledby="alphabet-title" hidden>
         <div class="section-heading">
           <span class="section-heading__eyebrow">Reference</span>
-          <h1 id="alphabet-title" class="section-heading__title">Алфавит</h1>
-          <p class="section-heading__text">Быстрый справочник по буквам и их числовым значениям.</p>
+          <h1 id="alphabet-title" class="section-heading__title" data-i18n="alphabet.title">Алфавит</h1>
+          <p class="section-heading__text" data-i18n="alphabet.lead">Быстрый справочник по буквам и их числовым значениям.</p>
         </div>
         <div id="alphabet-container" class="d-grid gap-4">
           <div id="alphabet-forward"></div>

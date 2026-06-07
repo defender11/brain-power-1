@@ -1,6 +1,7 @@
 import { COUNTRIES, createStatsEntry } from './data.js';
 import { loadSettings, addStatEntry } from './storage.js';
 import { generatePlate, calcSum, renderPlate, formatPlateString } from './plate.js';
+import { t } from './i18n.js';
 
 // ─── Game state ─────────────────────────────────────────────────────────────
 // Exported as live bindings so nav.js can read the current value
@@ -44,7 +45,14 @@ function handleSubmit() {
   }));
 
   _game.resultShown = true;
-  showResult(isCorrect ? 'correct' : 'wrong', _game.correctAnswer, _game.settings);
+  var currentSettings = _game.settings;
+  showResult(isCorrect ? 'correct' : 'wrong', _game.correctAnswer, currentSettings);
+
+  if (isCorrect) {
+    applyCorrectBehavior(currentSettings);
+  } else {
+    applyWrongBehavior(currentSettings);
+  }
 
   if (!isCorrect) {
     var inp = input;
@@ -105,7 +113,8 @@ export function startRound(settings, existingPlate) {
 // ─── Timer display ──────────────────────────────────────────────────────────
 
 function updateTimerDisplay(remaining, total) {
-  document.getElementById('timer-display').textContent = remaining + 'с';
+  var lang = loadSettings().lang || 'ru';
+  document.getElementById('timer-display').textContent = remaining + t(lang, 'common.secSuffix');
   var bar = document.getElementById('timer-bar');
   if (bar) {
     bar.style.setProperty('--progress', remaining / total);
@@ -130,21 +139,22 @@ function handleTimeout(settings, plate, correctAnswer, total) {
 // ─── showResult ─────────────────────────────────────────────────────────────
 
 function showResult(result, correctAnswer, settings) {
+  var lang = settings.lang || 'ru';
   var msgEl = document.getElementById('result-message');
   msgEl.className = '';
 
   if (result === 'correct') {
-    msgEl.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Верно!';
+    msgEl.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>' + t(lang, 'result.correct');
     msgEl.classList.add('result--correct');
   } else if (result === 'wrong') {
     if (settings.onWrong === 'show-answer') {
-      msgEl.innerHTML = '<i class="bi bi-x-circle-fill me-2"></i>Неверно. Правильный ответ: ' + correctAnswer;
+      msgEl.innerHTML = '<i class="bi bi-x-circle-fill me-2"></i>' + t(lang, 'result.wrongAnswer') + correctAnswer;
     } else {
-      msgEl.innerHTML = '<i class="bi bi-x-circle-fill me-2"></i>Неверно';
+      msgEl.innerHTML = '<i class="bi bi-x-circle-fill me-2"></i>' + t(lang, 'result.wrong');
     }
     msgEl.classList.add('result--wrong');
   } else {
-    msgEl.innerHTML = '<i class="bi bi-clock-fill me-2"></i>Время вышло. Правильный ответ: ' + correctAnswer;
+    msgEl.innerHTML = '<i class="bi bi-clock-fill me-2"></i>' + t(lang, 'result.timeout') + correctAnswer;
     msgEl.classList.add('result--timeout');
   }
 
@@ -192,11 +202,12 @@ function handlePauseToggle() {
 function updatePauseBtn(isPaused) {
   var btn = document.getElementById('pause-btn');
   if (!btn) return;
+  var lang = loadSettings().lang || 'ru';
   btn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
   btn.innerHTML = isPaused
     ? '<i class="bi bi-play-fill" aria-hidden="true"></i>'
     : '<i class="bi bi-pause-fill" aria-hidden="true"></i>';
-  btn.setAttribute('aria-label', isPaused ? 'Возобновить игру' : 'Поставить игру на паузу');
+  btn.setAttribute('aria-label', t(lang, isPaused ? 'game.resumeLabel' : 'game.pauseLabel'));
 }
 
 // ─── pauseGame / resumeGame ─────────────────────────────────────────────────

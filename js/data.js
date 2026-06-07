@@ -67,6 +67,7 @@ export const DEFAULT_SETTINGS = {
   timer: 15,
   showLetterValues: true,
   country: 'ru',
+  lang: 'ru',
   onCorrect: 'show-result',  // 'next' | 'show-result' | 'wait'
   onWrong: 'show-answer',    // 'show-answer' | 'next' | 'retry'
   regionMode: 'real',        // 'real' | 'random'

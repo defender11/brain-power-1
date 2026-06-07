@@ -1,5 +1,6 @@
-import { loadStats, clearStats } from './storage.js';
+import { loadStats, loadSettings, clearStats } from './storage.js';
 import { createEmptyState } from './nav.js';
+import { t } from './i18n.js';
 
 const MS_PER_DAY = 86_400_000;
 const STATS_PAGE_SIZE = 10;
@@ -18,6 +19,12 @@ export function initStats() {
   document.addEventListener('sectionchange', (event) => {
     if (event.detail.section === 'stats') {
       renderStats();
+    }
+  });
+  document.addEventListener('langchange', () => {
+    renderStats();
+    if (isChartsTabActive()) {
+      renderCharts();
     }
   });
 
@@ -44,11 +51,12 @@ function renderStats() {
   const container = document.getElementById('stats-list');
   if (!container) return;
 
+  const lang = loadSettings().lang || 'ru';
   const stats = loadStats().slice().reverse();
   container.textContent = '';
 
   if (!stats.length) {
-    const emptyState = createEmptyState('Статистика пока пустая');
+    const emptyState = createEmptyState(t(lang, 'stats.empty'));
     emptyState.className = 'alert alert-secondary';
     container.append(emptyState);
   } else {
@@ -59,10 +67,10 @@ function renderStats() {
     const endIndex = startIndex + STATS_PAGE_SIZE;
 
     stats.slice(startIndex, endIndex).forEach((entry) => {
-      container.append(createStatsEntryElement(entry));
+      container.append(createStatsEntryElement(entry, lang));
     });
 
-    container.append(createStatsPagination(totalPages));
+    container.append(createStatsPagination(totalPages, lang));
   }
 
   if (isChartsTabActive()) {
@@ -70,7 +78,7 @@ function renderStats() {
   }
 }
 
-function createStatsPagination(totalPages) {
+function createStatsPagination(totalPages, lang) {
   const pagination = document.createElement('div');
   pagination.className = 'd-flex justify-content-between align-items-center gap-3 mt-3';
 
@@ -87,7 +95,9 @@ function createStatsPagination(totalPages) {
 
   const counter = document.createElement('span');
   counter.className = 'small text-muted';
-  counter.textContent = `Страница ${_statsPage} из ${totalPages}`;
+  counter.textContent = t(lang, 'stats.page')
+    .replace('{n}', String(_statsPage))
+    .replace('{m}', String(totalPages));
 
   const nextButton = document.createElement('button');
   nextButton.className = 'btn btn-outline-secondary btn-sm';
@@ -114,18 +124,20 @@ function updateChartDefaults() {
 function renderCharts() {
   updateChartDefaults();
   var stats = loadStats();
-  renderDailyChart(stats);
-  renderMonthlyChart(stats);
-  renderAccuracyChart(stats);
-  renderStatCards(stats);
+  var lang = loadSettings().lang || 'ru';
+  renderDailyChart(stats, lang);
+  renderMonthlyChart(stats, lang);
+  renderAccuracyChart(stats, lang);
+  renderStatCards(stats, lang);
 }
 
-function renderDailyChart(stats) {
+function renderDailyChart(stats, lang) {
   if (_chartDaily) { _chartDaily.destroy(); _chartDaily = null; }
 
   var ctx = document.getElementById('chart-daily');
   if (!ctx) return;
 
+  var locale = lang === 'ru' ? 'ru-RU' : 'en-GB';
   var labels = [];
   var correct = [];
   var wrong = [];
@@ -137,24 +149,24 @@ function renderDailyChart(stats) {
   for (var i = 6; i >= 0; i--) {
     var date = new Date(today);
     date.setDate(date.getDate() - i);
-    labels.push(date.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }));
+    labels.push(date.toLocaleDateString(locale, { day: '2-digit', month: '2-digit' }));
 
     var dayStart = date.getTime();
     var dayEnd = dayStart + MS_PER_DAY;
-    var c = 0, w = 0, t = 0;
+    var c = 0, w = 0, to = 0;
 
     for (var j = 0; j < stats.length; j++) {
       var e = new Date(stats[j].date).getTime();
       if (e >= dayStart && e < dayEnd) {
         if (stats[j].result === 'correct') c++;
         else if (stats[j].result === 'wrong') w++;
-        else t++;
+        else to++;
       }
     }
 
     correct.push(c);
     wrong.push(w);
-    timeout.push(t);
+    timeout.push(to);
   }
 
   _chartDaily = new Chart(ctx, {
@@ -162,9 +174,9 @@ function renderDailyChart(stats) {
     data: {
       labels: labels,
       datasets: [
-        { label: 'Верно', data: correct, backgroundColor: getCSSVar('--color-chart-correct') },
-        { label: 'Неверно', data: wrong, backgroundColor: getCSSVar('--color-chart-wrong') },
-        { label: 'Таймаут', data: timeout, backgroundColor: getCSSVar('--color-chart-timeout') },
+        { label: t(lang, 'stats.correct'), data: correct, backgroundColor: getCSSVar('--color-chart-correct') },
+        { label: t(lang, 'stats.wrong'), data: wrong, backgroundColor: getCSSVar('--color-chart-wrong') },
+        { label: t(lang, 'stats.timeout'), data: timeout, backgroundColor: getCSSVar('--color-chart-timeout') },
       ],
     },
     options: {
@@ -180,12 +192,13 @@ function renderDailyChart(stats) {
   });
 }
 
-function renderMonthlyChart(stats) {
+function renderMonthlyChart(stats, lang) {
   if (_chartMonthly) { _chartMonthly.destroy(); _chartMonthly = null; }
 
   var ctx = document.getElementById('chart-monthly');
   if (!ctx) return;
 
+  var locale = lang === 'ru' ? 'ru-RU' : 'en-GB';
   var labels = [];
   var correct = [];
   var wrong = [];
@@ -201,24 +214,24 @@ function renderMonthlyChart(stats) {
     if (m < 0) { m += 12; y--; }
 
     var monthDate = new Date(y, m, 1);
-    labels.push(monthDate.toLocaleDateString('ru-RU', { month: 'short' }));
+    labels.push(monthDate.toLocaleDateString(locale, { month: 'short' }));
 
     var monthStart = new Date(y, m, 1).getTime();
     var monthEnd = m === 11 ? new Date(y + 1, 0, 1).getTime() : new Date(y, m + 1, 1).getTime();
-    var c = 0, w = 0, t = 0;
+    var c = 0, w = 0, to = 0;
 
     for (var j = 0; j < stats.length; j++) {
       var e = new Date(stats[j].date).getTime();
       if (e >= monthStart && e < monthEnd) {
         if (stats[j].result === 'correct') c++;
         else if (stats[j].result === 'wrong') w++;
-        else t++;
+        else to++;
       }
     }
 
     correct.push(c);
     wrong.push(w);
-    timeout.push(t);
+    timeout.push(to);
   }
 
   _chartMonthly = new Chart(ctx, {
@@ -226,9 +239,9 @@ function renderMonthlyChart(stats) {
     data: {
       labels: labels,
       datasets: [
-        { label: 'Верно', data: correct, backgroundColor: getCSSVar('--color-chart-correct') },
-        { label: 'Неверно', data: wrong, backgroundColor: getCSSVar('--color-chart-wrong') },
-        { label: 'Таймаут', data: timeout, backgroundColor: getCSSVar('--color-chart-timeout') },
+        { label: t(lang, 'stats.correct'), data: correct, backgroundColor: getCSSVar('--color-chart-correct') },
+        { label: t(lang, 'stats.wrong'), data: wrong, backgroundColor: getCSSVar('--color-chart-wrong') },
+        { label: t(lang, 'stats.timeout'), data: timeout, backgroundColor: getCSSVar('--color-chart-timeout') },
       ],
     },
     options: {
@@ -246,7 +259,7 @@ function renderMonthlyChart(stats) {
 
 // ─── Accuracy chart ───────────────────────────────────────────────────────
 
-function renderAccuracyChart(stats) {
+function renderAccuracyChart(stats, lang) {
   if (_chartAccuracy) { _chartAccuracy.destroy(); _chartAccuracy = null; }
 
   var container = document.getElementById('stats-accuracy-wrap');
@@ -259,9 +272,10 @@ function renderAccuracyChart(stats) {
   }
   container.innerHTML = '';
 
+  var locale = lang === 'ru' ? 'ru-RU' : 'en-GB';
   var card = document.createElement('div');
   card.className = 'card chart-card';
-  card.innerHTML = '<div class="card-body"><h6 class="card-title">Точность по дням (14 дней)</h6><canvas id="chart-accuracy"></canvas></div>';
+  card.innerHTML = '<div class="card-body"><h6 class="card-title">' + t(lang, 'stats.accuracy') + '</h6><canvas id="chart-accuracy"></canvas></div>';
   container.append(card);
 
   var ctx = document.getElementById('chart-accuracy');
@@ -275,7 +289,7 @@ function renderAccuracyChart(stats) {
   for (var i = 13; i >= 0; i--) {
     var date = new Date(today);
     date.setDate(date.getDate() - i);
-    labels.push(date.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }));
+    labels.push(date.toLocaleDateString(locale, { day: '2-digit', month: '2-digit' }));
 
     var dayStart = date.getTime();
     var dayEnd = dayStart + MS_PER_DAY;
@@ -293,13 +307,14 @@ function renderAccuracyChart(stats) {
   }
 
   var accentColor = getCSSVar('--color-accent');
+  var noDataLabel = t(lang, 'stats.noData');
 
   _chartAccuracy = new Chart(ctx, {
     type: 'line',
     data: {
       labels: labels,
       datasets: [{
-        label: 'Точность %',
+        label: t(lang, 'stats.accuracyPct'),
         data: accuracyData,
         borderColor: accentColor,
         backgroundColor: accentColor + '22',
@@ -324,7 +339,7 @@ function renderAccuracyChart(stats) {
         tooltip: {
           callbacks: {
             label: function(ctx) {
-              return ctx.parsed.y === null ? 'Нет данных' : ctx.parsed.y + '%';
+              return ctx.parsed.y === null ? noDataLabel : ctx.parsed.y + '%';
             },
           },
         },
@@ -335,7 +350,7 @@ function renderAccuracyChart(stats) {
 
 // ─── Stat cards ────────────────────────────────────────────────────────────
 
-function renderStatCards(stats) {
+function renderStatCards(stats, lang) {
   var container = document.getElementById('stats-cards-wrap');
   if (!container) {
     container = document.createElement('div');
@@ -350,13 +365,13 @@ function renderStatCards(stats) {
   rowInner.className = 'row g-3 mb-4';
 
   var streak = calcBestStreak(stats);
-  var avgTime = calcAvgCorrectTime(stats);
-  var favTime = calcFavoriteTime(stats);
+  var avgTime = calcAvgCorrectTime(stats, lang);
+  var favTime = calcFavoriteTime(stats, lang);
 
   var cards = [
-    { icon: 'bi bi-lightning-fill', label: 'Лучшая серия', value: streak + ' подряд', chipClass: 'stats-chip stats-chip--success' },
-    { icon: 'bi bi-clock-history', label: 'Среднее время верного ответа', value: avgTime, chipClass: 'stats-chip stats-chip--warning' },
-    { icon: 'bi bi-moon-stars-fill', label: 'Любимое время суток', value: favTime, chipClass: 'stats-chip' },
+    { icon: 'bi bi-lightning-fill', label: t(lang, 'stats.streak'), value: streak + ' ' + t(lang, 'stats.streakUnit'), chipClass: 'stats-chip stats-chip--success' },
+    { icon: 'bi bi-clock-history', label: t(lang, 'stats.avgTime'), value: avgTime, chipClass: 'stats-chip stats-chip--warning' },
+    { icon: 'bi bi-moon-stars-fill', label: t(lang, 'stats.favTime'), value: favTime, chipClass: 'stats-chip' },
   ];
 
   cards.forEach(function(c) {
@@ -389,14 +404,14 @@ function calcBestStreak(stats) {
   return best;
 }
 
-function calcAvgCorrectTime(stats) {
+function calcAvgCorrectTime(stats, lang) {
   var correct = stats.filter(function(e) { return e.result === 'correct' && e.timeSpent != null; });
   if (!correct.length) return '—';
   var sum = correct.reduce(function(s, e) { return s + e.timeSpent; }, 0);
-  return (sum / correct.length).toFixed(1) + 'с';
+  return (sum / correct.length).toFixed(1) + t(lang, 'common.secSuffix');
 }
 
-function calcFavoriteTime(stats) {
+function calcFavoriteTime(stats, lang) {
   if (!stats.length) return '—';
   var hours = {};
   for (var i = 0; i < stats.length; i++) {
@@ -410,11 +425,13 @@ function calcFavoriteTime(stats) {
       bestHour = parseInt(h, 10);
     }
   }
-  var ranges = ['Ночь (0–6)', 'Утро (6–12)', 'День (12–18)', 'Вечер (18–24)'];
-  return ranges[bestHour < 6 ? 0 : bestHour < 12 ? 1 : bestHour < 18 ? 2 : 3];
+  var ranges = t(lang, 'stats.timeRanges');
+  return Array.isArray(ranges)
+    ? ranges[bestHour < 6 ? 0 : bestHour < 12 ? 1 : bestHour < 18 ? 2 : 3]
+    : '—';
 }
 
-function createStatsEntryElement(entry) {
+function createStatsEntryElement(entry, lang) {
   const item = document.createElement('div');
   item.className = 'card stats-entry mb-3';
 
@@ -435,11 +452,12 @@ function createStatsEntryElement(entry) {
 
   const meta = document.createElement('small');
   meta.className = 'text-muted stats-entry__date';
-  meta.textContent = formatStatsDate(entry.date);
+  meta.textContent = formatStatsDate(entry.date, lang);
 
   const answers = document.createElement('div');
   answers.className = 'small text-muted mt-2';
-  answers.textContent = `Ответ: ${entry.userAnswer ?? '—'} · Верно: ${entry.correctAnswer} · ${entry.timeSpent ?? '—'}с`;
+  const suffix = t(lang, 'common.secSuffix');
+  answers.textContent = `${t(lang, 'stats.answer')}: ${entry.userAnswer ?? '—'} · ${t(lang, 'stats.correct')}: ${entry.correctAnswer} · ${entry.timeSpent ?? '—'}${suffix}`;
 
   header.append(plate, meta);
   body.append(header, answers);
@@ -467,14 +485,15 @@ function formatResultClass(result) {
   return classes[result] || 'text-muted';
 }
 
-function formatStatsDate(date) {
+function formatStatsDate(date, lang) {
   const parsedDate = new Date(date);
 
   if (Number.isNaN(parsedDate.getTime())) {
-    return 'Дата неизвестна';
+    return t(lang, 'stats.unknownDate');
   }
 
-  return parsedDate.toLocaleString();
+  const locale = lang === 'ru' ? 'ru-RU' : 'en-GB';
+  return parsedDate.toLocaleString(locale);
 }
 
 function isChartsTabActive() {

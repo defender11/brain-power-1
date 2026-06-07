@@ -3,6 +3,7 @@ import { stopGame } from './game.js';
 import { navigateTo } from './nav.js';
 import { renderAlphabet } from './alphabet.js';
 import { COUNTRIES } from './data.js';
+import { generatePlate, renderPlate } from './plate.js';
 
 export function initSettings() {
   const form = document.getElementById('settings-form');
@@ -17,17 +18,20 @@ export function initSettings() {
     saveSettings(settings);
     document.documentElement.dataset.bsTheme = settings.theme;
 
-    syncCountryControls(settings.country);
     renderAlphabet();
     stopGame();
     showStartButton();
     navigateTo('game');
+
+    const country = COUNTRIES[settings.country];
+    if (country) {
+      const previewPlate = generatePlate(country, settings.regionMode);
+      renderPlate(previewPlate, document.getElementById('plate-container'), settings.plateStyle, settings.showLetterValues);
+    }
   });
 }
 
 function fillSettingsForm(form, settings) {
-  ensureCountryOptions(form);
-
   form.querySelectorAll('[data-key]').forEach((field) => {
     const value = settings[field.dataset.key];
 
@@ -40,20 +44,6 @@ function fillSettingsForm(form, settings) {
   });
 
   document.documentElement.dataset.bsTheme = settings.theme;
-}
-
-function ensureCountryOptions(form) {
-  const countrySelect = form.querySelector('#input-country');
-  if (!countrySelect) return;
-
-  Object.values(COUNTRIES).forEach((country) => {
-    if (countrySelect.querySelector(`option[value="${country.id}"]`)) return;
-
-    const option = document.createElement('option');
-    option.value = country.id;
-    option.textContent = country.name;
-    countrySelect.append(option);
-  });
 }
 
 function readSettingsForm(form) {
@@ -77,24 +67,6 @@ function readSettingsForm(form) {
   });
 
   return settings;
-}
-
-function syncCountryControls(country) {
-  const settingsSelect = document.getElementById('input-country');
-  if (settingsSelect) {
-    if (!settingsSelect.querySelector(`option[value="${country}"]`)) {
-      const option = document.createElement('option');
-      option.value = country;
-      option.textContent = COUNTRIES[country]?.name || country.toUpperCase();
-      settingsSelect.append(option);
-    }
-    settingsSelect.value = country;
-  }
-
-  const headerSelect = document.getElementById('country-select');
-  if (headerSelect) {
-    headerSelect.value = country;
-  }
 }
 
 function showStartButton() {
