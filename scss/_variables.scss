@@ -2,6 +2,9 @@
 // Used inside mixins and functions. Runtime theming uses CSS custom properties
 // below — both light and dark values live in :root / [data-bs-theme="dark"].
 
+// Typography
+$font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+
 // Colors (light)
 $color-accent-light:   #1d7a5d;
 $color-bg-light:       #f2efe8;
@@ -52,6 +55,20 @@ $bp-lg:                992px;
 
   // Blur
   --backdrop-blur: blur(10px);
+
+  // Typography (overrides Bootstrap font stack)
+  --bs-font-sans-serif: #{$font-family};
+  --bs-body-font-family: var(--bs-font-sans-serif);
+
+  // Glass
+  --glass-bg:     rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-blur:   20px;
+  --glass-radius: 20px;
+  --glass-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.04),
+    0 12px 32px rgba(0, 0, 0, 0.09),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55);
 }
 
 [data-bs-theme="dark"] {
@@ -71,4 +88,12 @@ $bp-lg:                992px;
   --color-chart-timeout: #d4a017;
 
   --shadow-card: 0 18px 38px rgba(0, 0, 0, 0.28);
+
+  // Glass
+  --glass-bg:     rgba(16, 24, 20, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.25),
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }

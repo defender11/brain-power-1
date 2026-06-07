@@ -15,7 +15,16 @@
   80%      { transform: translateX(4px); }
 }
 
+@keyframes section-enter {
+  from { opacity: 0; transform: scale(0.985) translateY(8px); }
+  to   { opacity: 1; transform: scale(1)     translateY(0); }
+}
+
 .shake { animation: shake 0.4s ease-in-out; }
+
+main section:not([hidden]) {
+  animation: section-enter 220ms ease-out both;
+}
 
 [hidden] {
   display: none !important;
@@ -30,17 +39,19 @@ body {
   margin: 0;
   color: var(--color-text);
   background:
-    radial-gradient(circle at top left, rgba(227, 211, 176, 0.7), transparent 28%),
-    radial-gradient(circle at top right, rgba(180, 214, 199, 0.7), transparent 30%),
-    linear-gradient(180deg, #f6f0e4 0%, #eef2ea 45%, #e9efe8 100%);
+    radial-gradient(ellipse at 12% 0%,   rgba(160, 218, 192, 0.90) 0%, transparent 42%),
+    radial-gradient(ellipse at 88% 6%,   rgba(248, 220, 148, 0.75) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(190, 228, 210, 0.60) 0%, transparent 52%),
+    linear-gradient(180deg, #f5f0e6 0%, #edf2ea 50%, #e8ede7 100%);
 }
 
 [data-bs-theme="dark"] {
   body {
     background:
-      radial-gradient(circle at top left, rgba(74, 112, 92, 0.24), transparent 28%),
-      radial-gradient(circle at top right, rgba(186, 160, 102, 0.16), transparent 30%),
-      linear-gradient(180deg, #111714 0%, #151d18 48%, #101612 100%);
+      radial-gradient(ellipse at 12% 0%,   rgba(64, 128, 92, 0.32)  0%, transparent 42%),
+      radial-gradient(ellipse at 86% 6%,   rgba(168, 128, 56, 0.22) 0%, transparent 38%),
+      radial-gradient(ellipse at 50% 96%,  rgba(40,  90, 66, 0.22)  0%, transparent 46%),
+      linear-gradient(180deg, #111714 0%, #131a16 50%, #101512 100%);
   }
 }
 
