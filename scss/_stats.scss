@@ -1,0 +1,38 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.stats-entry {
+  border: 0;
+  border-radius: 20px;
+  background: var(--color-surface-alt);
+  box-shadow: none;
+
+  [data-bs-theme="dark"] & {
+    background: var(--color-surface);
+  }
+
+  &__plate { font-size: 1.05rem; }
+}
+
+[data-bs-theme="dark"] {
+  .nav-tabs {
+    border-bottom-color: rgba(214, 224, 211, 0.16);
+
+    .nav-link {
+      color: var(--color-text-muted);
+      border-color: transparent;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--color-text);
+        border-color: rgba(214, 224, 211, 0.12);
+      }
+
+      &.active {
+        color: var(--color-text);
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(214, 224, 211, 0.16) rgba(214, 224, 211, 0.16) var(--color-surface-alt);
+      }
+    }
+  }
+}

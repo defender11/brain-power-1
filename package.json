@@ -1,0 +1,24 @@
+{
+  "name": "brain-power-1",
+  "version": "1.0.0",
+  "description": "## Что это Одностраничная игра для тренировки устного счёта на автомобильных номерах. Игроку показывается номер РФ (формат А123ВВ 77). Нужно сложить 3 цифры + числовые значения букв и ввести ответ до истечения таймера. Игра начинается по нажатию кнопки «Начать игру» и имеет тёмную тему по умолчанию.",
+  "main": "index.js",
+  "scripts": {
+    "build": "webpack --mode production",
+    "watch": "webpack --mode development --watch",
+    "start": "webpack serve --mode development --open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "css-loader": "^7.1.4",
+    "html-webpack-plugin": "^5.6.7",
+    "mini-css-extract-plugin": "^2.10.2",
+    "sass": "^1.100.0",
+    "sass-loader": "^16.0.8",
+    "webpack": "^5.107.2",
+    "webpack-cli": "^7.0.3",
+    "webpack-dev-server": "^5.2.4"
+  }
+}

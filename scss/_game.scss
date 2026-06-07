@@ -1,0 +1,65 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.focus-tips {
+  max-width: 1040px;
+}
+
+#game [hidden] {
+  display: none !important;
+  margin: 0 !important;
+}
+
+.timer {
+  width: 100%;
+  height: 8px;
+  background: var(--color-accent-muted);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+#timer-bar {
+  width: calc(var(--progress, 1) * 100%);
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 180ms linear;
+
+  [data-bs-theme="dark"] & {
+    background: linear-gradient(90deg, var(--color-accent) 0%, #95d5b2 100%);
+  }
+}
+
+.answer .form-control,
+.answer .btn {
+  border-radius: 16px;
+}
+
+.form-control,
+.form-select {
+  border-radius: 16px;
+}
+
+.answer .form-control {
+  min-height: 60px;
+  font-size: 1.35rem;
+}
+
+#submit-btn { padding-inline: 1.4rem; }
+
+#result-message { min-height: 1.5em; }
+
+#result-message.result--correct { color: var(--color-correct); }
+#result-message.result--wrong   { color: var(--color-wrong); }
+#result-message.result--timeout { color: var(--color-text-muted); }
+
+[data-bs-theme="dark"] {
+  #start-btn,
+  #submit-btn {
+    @include m.dark-btn-primary;
+  }
+
+  #pause-btn,
+  #clear-stats-btn {
+    @include m.dark-btn-outline;
+  }
+}

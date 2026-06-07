@@ -1,0 +1,13 @@
+// Entry point — compiled to one styles.[hash].css by webpack/sass-loader.
+// Load order: tokens → base layout → components → Bootstrap overrides.
+
+@use 'variables';   // :root tokens + dark-theme CSS vars (must be first)
+@use 'base';        // html/body/keyframes/layout helpers
+@use 'nav';         // sidebar / bottom navigation
+@use 'hero';        // landing hero section
+@use 'cards';       // info-cards, focus-card, settings panel
+@use 'game';        // game section, timer, answer input
+@use 'stats';       // statistics section
+@use 'alphabet';    // alphabet reference section
+@use 'plate';       // license plate component
+@use 'theme';       // Bootstrap dark-mode overrides (last)

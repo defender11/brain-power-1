@@ -1,0 +1,28 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.alphabet-block__title { margin-bottom: 18px; }
+
+.alphabet-card {
+  border-radius: 22px;
+  padding: 16px 10px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+
+  &--plate {
+    background: var(--color-accent-muted);
+    color: var(--color-text);
+
+    .alphabet-card__value,
+    .alphabet-card__letter {
+      color: inherit;
+    }
+  }
+
+  &__letter { font-size: clamp(2rem, 5vw, 2.7rem); }
+  &__value  { font-size: 0.95rem; }
+}
+
+[data-bs-theme="dark"] .alphabet-card--plate {
+  background: rgba(116, 198, 157, 0.25);
+}

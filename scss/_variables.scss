@@ -1,0 +1,74 @@
+// ─── SCSS compile-time variables ─────────────────────────────────────────────
+// Used inside mixins and functions. Runtime theming uses CSS custom properties
+// below — both light and dark values live in :root / [data-bs-theme="dark"].
+
+// Colors (light)
+$color-accent-light:   #1d7a5d;
+$color-bg-light:       #f2efe8;
+$color-text-light:     #1f2a22;
+
+// Colors (dark)
+$color-accent-dark:    #74c69d;
+$color-bg-dark:        #101612;
+$color-text-dark:      #edf2eb;
+
+// Shape
+$radius:               8px;
+$radius-lg:            28px;
+$radius-pill:          999px;
+
+// Breakpoint
+$bp-lg:                992px;
+
+// ─── CSS custom properties ────────────────────────────────────────────────────
+// Runtime tokens — override in [data-bs-theme="dark"] for automatic theming.
+
+:root {
+  // Palette
+  --color-bg:           #f2efe8;
+  --color-surface:      rgba(255, 252, 245, 0.82);
+  --color-surface-alt:  rgba(255, 252, 245, 0.70);
+  --color-border:       rgba(31, 42, 34, 0.08);
+  --color-text:         #{$color-text-light};
+  --color-text-muted:   #6b746d;
+  --color-accent:       #{$color-accent-light};
+  --color-accent-muted: rgba(29, 122, 93, 0.12);
+  --color-correct:      #16803c;
+  --color-wrong:        #c93636;
+
+  // Chart
+  --color-chart-correct: #43d17a;
+  --color-chart-wrong:   #ff6b6b;
+  --color-chart-timeout: #ffc107;
+
+  // Shape
+  --radius:      #{$radius};
+  --radius-lg:   #{$radius-lg};
+  --radius-pill: #{$radius-pill};
+
+  // Shadow
+  --shadow-soft: 0 20px 45px rgba(58, 67, 52, 0.12);
+  --shadow-card: 0 10px 24px rgba(58, 67, 52, 0.09);
+
+  // Blur
+  --backdrop-blur: blur(10px);
+}
+
+[data-bs-theme="dark"] {
+  --color-bg:           #{$color-bg-dark};
+  --color-surface:      rgba(23, 31, 27, 0.74);
+  --color-surface-alt:  rgba(20, 27, 24, 0.82);
+  --color-border:       rgba(255, 255, 255, 0.08);
+  --color-text:         #{$color-text-dark};
+  --color-text-muted:   #b7c4b5;
+  --color-accent:       #{$color-accent-dark};
+  --color-accent-muted: rgba(116, 198, 157, 0.16);
+  --color-correct:      #7ee081;
+  --color-wrong:        #ff8f8f;
+
+  --color-chart-correct: #2ea85c;
+  --color-chart-wrong:   #e05555;
+  --color-chart-timeout: #d4a017;
+
+  --shadow-card: 0 18px 38px rgba(0, 0, 0, 0.28);
+}

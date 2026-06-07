@@ -1,0 +1,88 @@
+@use 'variables' as v;
+
+// ─── Keyframes ────────────────────────────────────────────────────────────────
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+.shake { animation: shake 0.4s ease-in-out; }
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at top left, rgba(227, 211, 176, 0.7), transparent 28%),
+    radial-gradient(circle at top right, rgba(180, 214, 199, 0.7), transparent 30%),
+    linear-gradient(180deg, #f6f0e4 0%, #eef2ea 45%, #e9efe8 100%);
+}
+
+[data-bs-theme="dark"] {
+  body {
+    background:
+      radial-gradient(circle at top left, rgba(74, 112, 92, 0.24), transparent 28%),
+      radial-gradient(circle at top right, rgba(186, 160, 102, 0.16), transparent 30%),
+      linear-gradient(180deg, #111714 0%, #151d18 48%, #101612 100%);
+  }
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 20px 16px 96px;
+}
+
+.app-main {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.game-header {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto 16px;
+}
+
+#clock-display {
+  color: var(--color-text-muted);
+}
+
+#country-select {
+  min-width: 112px;
+}
+
+.section {
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+#game {
+  min-height: calc(100vh - 140px);
+}
+
+@media (min-width: v.$bp-lg) {
+  .app-shell {
+    padding: 24px 24px 32px 144px;
+  }
+
+  #game {
+    min-height: calc(100vh - 48px);
+  }
+}

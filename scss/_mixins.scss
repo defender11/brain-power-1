@@ -1,0 +1,78 @@
+@use 'variables' as v;
+
+// ─── Card shell ───────────────────────────────────────────────────────────────
+// Shared surface: border + background + blur + shadow.
+// Requires CSS custom properties from _variables.scss.
+@mixin card-base($radius: 22px) {
+  border: 1px solid var(--color-border);
+  border-radius: $radius;
+  background: var(--color-surface);
+  backdrop-filter: var(--backdrop-blur);
+  box-shadow: var(--shadow-card);
+}
+
+// ─── Icon badge ───────────────────────────────────────────────────────────────
+// Square icon container: accent background + accent color, flexible size.
+@mixin icon-badge($size: 44px, $radius: 14px, $font-size: 1.25rem) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $size;
+  height: $size;
+  flex-shrink: 0;
+  border-radius: $radius;
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
+  font-size: $font-size;
+}
+
+// ─── Eyebrow pill ─────────────────────────────────────────────────────────────
+// Small uppercase label badge used in hero and section headings.
+@mixin eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// ─── Primary button dark override ─────────────────────────────────────────────
+// Bootstrap's btn-primary is blue in light mode. In dark mode we override it
+// to use our accent green. Apply with [data-bs-theme="dark"] selector.
+@mixin dark-btn-primary {
+  color: #0f1713;
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+
+  &:hover,
+  &:focus-visible {
+    background-color: #8bd3ac;
+    border-color: #8bd3ac;
+    color: #0f1713;
+  }
+}
+
+// ─── Outline ghost button dark override ───────────────────────────────────────
+// For secondary outline buttons (pause, clear-stats) in dark mode.
+@mixin dark-btn-outline {
+  color: #dce6d9;
+  border-color: rgba(220, 230, 217, 0.26);
+
+  &:hover,
+  &:focus-visible {
+    color: #0f1713;
+    background: #dce6d9;
+    border-color: #dce6d9;
+  }
+}
+
+// ─── Rise-in animation ────────────────────────────────────────────────────────
+// Applies the entrance animation to any element.
+@mixin rise-in($duration: 480ms) {
+  animation: rise-in $duration ease both;
+}

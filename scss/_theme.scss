@@ -1,0 +1,53 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+[data-bs-theme="dark"] {
+  .text-body-secondary,
+  .stats-entry .text-muted {
+    color: var(--color-text-muted) !important;
+  }
+
+  .form-control,
+  .form-select {
+    background: #f3f6f1;
+    color: #172019;
+    border-color: rgba(22, 32, 25, 0.16);
+
+    &::placeholder {
+      color: #667267;
+    }
+
+    &:focus {
+      background: #fcfdfb;
+      color: #172019;
+      border-color: rgba(116, 198, 157, 0.7);
+      box-shadow: 0 0 0 0.25rem rgba(116, 198, 157, 0.22);
+    }
+  }
+
+  .form-check-input {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(214, 224, 211, 0.3);
+
+    &:checked {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+  }
+
+  #answer-input {
+    background: #f7faf6;
+    color: #111714;
+  }
+
+  hr {
+    border-color: rgba(214, 224, 211, 0.14);
+    opacity: 1;
+  }
+
+  .alert-secondary {
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(214, 224, 211, 0.14);
+  }
+}

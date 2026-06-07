@@ -1,0 +1,75 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.focus-card {
+  @include m.card-base(v.$radius-lg);
+  width: min(100%, 720px);
+  padding: 24px;
+  animation: rise-in 600ms ease both;
+
+  &__plate {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+}
+
+.panel {
+  @include m.card-base;
+  padding: 18px;
+
+  &--soft {
+    background: var(--color-surface-alt);
+  }
+}
+
+.settings-grid .panel {
+  animation: rise-in 520ms ease both;
+}
+
+.info-card {
+  @include m.card-base(24px);
+  padding: 20px;
+
+  &__icon {
+    @include m.icon-badge(48px, 16px, 1.4rem);
+    margin-bottom: 14px;
+  }
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+  }
+
+  &__text {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+}
+
+.chart-card {
+  @include m.card-base;
+}
+
+.game-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  @include m.card-base;
+
+  &__icon {
+    @include m.icon-badge;
+  }
+
+  &__text {
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+}
+
+@media (min-width: v.$bp-lg) {
+  .game-hint { align-items: center; }
+}
