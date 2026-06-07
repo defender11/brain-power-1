@@ -203,6 +203,13 @@ renderCharts()          → void   ← новое
 | 82 | **[ТЕМА]** Алфавит в тёмном режиме: зелёный фон букв номера ослепляет — снизить насыщенность/яркость; цифры-значения почти не видны — усилить контраст; применить через `[data-bs-theme="dark"]` | `scss/_alphabet.scss`, `scss/_theme.scss` | OpenCode | high | done |
 | 83 | **[B-MEDIUM]** Лишние отступы в `#game` до старта игры — скрытые блоки (`.answer`, `.timer-wrap`, `#pause-btn`) оставляют пустое пространство; убрать margin/gap у скрытых элементов через `[hidden]` или условный класс | `scss/_game.scss` | OpenCode | medium | done |
 | 84 | **[ТЕМА]** Графики в тёмном режиме нечитаемы — оси, сетка, легенда и tooltips захардкожены в светлых цветах; адаптировать через `Chart.defaults` при переключении темы и `getComputedStyle` для цветов | `js/stats.js` | OpenCode | high | done |
+| 85 | **[BUG]** Смена языка без визуального отклика: `initCountrySelector` не показывает никакого изменения если игра не запущена (plate-container пуст, start-btn уже виден). Добавить импорты `generatePlate`, `renderPlate`, `COUNTRIES` в `app.js`; после `stopGame()` рендерить превью-номер новой страны в `plate-container` | `js/app.js` | Я | high | done |
+| 86 | **[ДИЗАЙН]** Glassmorphism — дизайн-токены и новый фон: добавить в `_variables.scss` переменные `$glass-bg-light/dark`, `$glass-border-light/dark`, `$glass-blur: 20px`, `$glass-radius: 20px`, `$glass-shadow`; обновить `_base.scss` — body background заменить на mesh-gradient (радиальные градиенты в углах, не плоский Bootstrap bg) | `scss/_variables.scss`, `scss/_base.scss` | Я | high | pending |
+| 87 | **[ДИЗАЙН]** Frosted glass карточки: заменить `.panel` solid-фон на glass-эффект — `backdrop-filter: blur(20px)`, `background: var(--glass-bg)`, `border: 1px solid var(--glass-border)`, `border-radius: 20px`, многослойная тень. Работает в light и dark через CSS custom properties | `scss/_cards.scss` | OpenCode | high | pending |
+| 88 | **[ДИЗАЙН]** Floating glass nav bar: нижний nav переделать в floating pill/bar — отрыв от края 16px, `backdrop-filter: blur(20px)`, `border-radius: 20px`, inset-border, тень; `padding-bottom: env(safe-area-inset-bottom)` для iPhone | `scss/_nav.scss` | OpenCode | high | pending |
+| 89 | **[ДИЗАЙН]** Game screen — visionOS focus: `.focus-card` как glass-card (использует компонент из #87); hero-секция: шрифт обновить под Apple HIG (eyebrow 11px uppercase, title 2.5rem 700, lead 1rem 400); `#start-btn` с accent-градиентом и glow-тенью | `scss/_game.scss`, `scss/_hero.scss` | Codex | high | pending |
+| 90 | **[ДИЗАЙН]** Статистика и алфавит в glass-стиле: `.chart-card` → glass-card; числа сводной статистики с цветными акцентами (зелёный/красный/жёлтый chip-бейджи); карточки алфавита обновить — radius 12px, glass hover | `scss/_stats.scss`, `scss/_alphabet.scss` | Codex | medium | pending |
+| 91 | **[ДИЗАЙН]** Типографика и переходы: font-family `-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif` в `_variables.scss`; section transitions в `nav.js` — добавить `.section--entering` класс с `opacity 0 + scale(0.98)` → `opacity 1 + scale(1)` (200ms ease-out) | `scss/_variables.scss`, `scss/_base.scss`, `js/nav.js` | Я | medium | pending |
 
 ---
 
@@ -210,6 +217,5 @@ renderCharts()          → void   ← новое
 - HTML + CSS + JavaScript (без фреймворков в логике)
 - Bootstrap 5.3 — UI-компоненты и тёмная тема
 - Chart.js 4.x — графики статистики
-- Swiper.js — слайдеры в Stats и Alphabet
 - localStorage для хранения статистики и настроек
 - Git для версионирования

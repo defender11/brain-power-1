@@ -6,6 +6,8 @@ import { initNav } from './nav.js';
 import { initSettings } from './settings.js';
 import { initStats } from './stats.js';
 import { initAlphabet, renderAlphabet } from './alphabet.js';
+import { generatePlate, renderPlate } from './plate.js';
+import { COUNTRIES } from './data.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const settings = loadSettings();
@@ -56,6 +58,13 @@ function initCountrySelector() {
 
     renderAlphabet();
     stopGame();
+
+    const country = COUNTRIES[s.country];
+    if (country) {
+      const previewPlate = generatePlate(country, s.regionMode);
+      renderPlate(previewPlate, document.getElementById('plate-container'), s.plateStyle, s.showLetterValues);
+    }
+
     const startButton = document.getElementById('start-btn');
     if (startButton) {
       startButton.style.display = '';
