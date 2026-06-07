@@ -9,6 +9,10 @@ const RUSSIAN_ALPHABET = [
   'Х', 'Ц', 'Ч', 'Ш', 'Щ', 'Ъ', 'Ы', 'Ь', 'Э', 'Ю', 'Я',
 ];
 
+// Position in the full 33-letter Russian alphabet (А=1 … Я=33)
+const FULL_RU_VALUES = {};
+RUSSIAN_ALPHABET.forEach((letter, idx) => { FULL_RU_VALUES[letter] = idx + 1; });
+
 export function initAlphabet() {
   renderAlphabet();
 
@@ -37,15 +41,14 @@ export function renderAlphabet() {
     return;
   }
 
-  const letters = settings.country === 'ru'
-    ? RUSSIAN_ALPHABET
-    : country.letters;
+  const letters = settings.country === 'ru' ? RUSSIAN_ALPHABET : country.letters;
+  const fullValues = settings.country === 'ru' ? FULL_RU_VALUES : {};
 
-  forwardContainer.append(createAlphabetBlock(t(lang, 'alphabet.forward'), letters, country.letterValues));
-  reverseContainer.append(createAlphabetBlock(t(lang, 'alphabet.reverse'), letters.slice().reverse(), country.letterValues));
+  forwardContainer.append(createAlphabetBlock(t(lang, 'alphabet.forward'), letters, country.letterValues, fullValues));
+  reverseContainer.append(createAlphabetBlock(t(lang, 'alphabet.reverse'), letters.slice().reverse(), country.letterValues, fullValues));
 }
 
-function createAlphabetBlock(title, letters, letterValues) {
+function createAlphabetBlock(title, letters, plateValues, fullValues) {
   const block = document.createElement('div');
   block.className = 'alphabet-block';
 
@@ -57,22 +60,19 @@ function createAlphabetBlock(title, letters, letterValues) {
   grid.className = 'row row-cols-3 row-cols-sm-4 row-cols-lg-6 g-3';
 
   letters.forEach((letter) => {
-    grid.append(createAlphabetItem(letter, letterValues[letter]));
+    grid.append(createAlphabetItem(letter, plateValues[letter], fullValues[letter]));
   });
 
   block.append(heading, grid);
   return block;
 }
 
-function createAlphabetItem(letter, value) {
+function createAlphabetItem(letter, plateValue, fullValue) {
   const column = document.createElement('div');
   column.className = 'col';
 
   const item = document.createElement('div');
   item.className = 'card text-center alphabet-card h-100 border-0 shadow-sm';
-  if (typeof value === 'number') {
-    item.classList.add('alphabet-card--plate');
-  }
 
   const letterEl = document.createElement('div');
   letterEl.className = 'display-6 fw-bold alphabet-card__letter';
@@ -80,10 +80,18 @@ function createAlphabetItem(letter, value) {
 
   item.append(letterEl);
 
-  if (typeof value === 'number') {
+  if (typeof plateValue === 'number') {
+    // plate letter — highlighted
+    item.classList.add('alphabet-card--plate');
     const valueEl = document.createElement('div');
     valueEl.className = 'text-muted small alphabet-card__value';
-    valueEl.textContent = value;
+    valueEl.textContent = plateValue;
+    item.append(valueEl);
+  } else if (typeof fullValue === 'number') {
+    // non-plate letter — show position, visually muted
+    const valueEl = document.createElement('div');
+    valueEl.className = 'text-muted small alphabet-card__value opacity-50';
+    valueEl.textContent = fullValue;
     item.append(valueEl);
   }
 
