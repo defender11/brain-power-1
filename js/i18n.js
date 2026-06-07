@@ -15,6 +15,8 @@ export const TRANSLATIONS = {
       type: 'Введи номер карты',
       check: 'Проверить',
       placeholder: '0000',
+      retry: 'Повторить',
+      nextCard: 'Другой номер',
     },
     nav: {
       game: 'Играть',
@@ -126,6 +128,8 @@ export const TRANSLATIONS = {
       type: 'Enter the card number',
       check: 'Check',
       placeholder: '0000',
+      retry: 'Retry',
+      nextCard: 'New card',
     },
     nav: {
       game: 'Play',

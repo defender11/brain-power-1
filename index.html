@@ -134,11 +134,26 @@
                 <input class="form-control form-control-lg text-center fw-bold card-group-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" data-i18n-ph="card.placeholder" autocomplete="off">
                 <input class="form-control form-control-lg text-center fw-bold card-group-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" data-i18n-ph="card.placeholder" autocomplete="off">
               </div>
-              <button id="card-submit-btn" class="btn btn-primary w-100" type="button" data-i18n="card.check">Проверить</button>
+              <div class="d-flex gap-2">
+                <button id="card-submit-btn" class="btn btn-primary flex-grow-1" type="button" data-i18n="card.check">Проверить</button>
+                <button id="card-peek-btn" class="btn btn-outline-secondary" type="button" title="Показать на 3 секунды">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
 
             <!-- Result -->
             <div id="card-result" class="fw-bold text-center mt-3" role="status" aria-live="polite"></div>
+
+            <!-- Wrong actions -->
+            <div id="card-wrong-actions" class="d-flex gap-2 mt-3" hidden>
+              <button id="card-retry-btn" class="btn btn-outline-secondary flex-grow-1" type="button">
+                <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i><span data-i18n="card.retry">Повторить</span>
+              </button>
+              <button id="card-next-btn" class="btn btn-outline-secondary flex-grow-1" type="button">
+                <i class="bi bi-skip-forward-fill me-1" aria-hidden="true"></i><span data-i18n="card.nextCard">Другой номер</span>
+              </button>
+            </div>
 
             <!-- Start -->
             <button id="card-start-btn" class="btn btn-primary btn-lg w-100 mt-3" type="button">
