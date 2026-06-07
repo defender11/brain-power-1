@@ -19,6 +19,16 @@ document.addEventListener('DOMContentLoaded', function () {
     this.style.display = 'none';
     startRound(loadSettings());
   });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    var active = document.activeElement;
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.tagName === 'BUTTON')) return;
+    var startBtn = document.getElementById('start-btn');
+    if (!startBtn || startBtn.style.display === 'none') return;
+    e.preventDefault();
+    startBtn.click();
+  });
 });
 
 // ─── handleSubmit ───────────────────────────────────────────────────────────
