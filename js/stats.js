@@ -354,9 +354,9 @@ function renderStatCards(stats) {
   var favTime = calcFavoriteTime(stats);
 
   var cards = [
-    { icon: 'bi bi-lightning-fill', label: 'Лучшая серия', value: streak + ' подряд' },
-    { icon: 'bi bi-clock-history', label: 'Среднее время верного ответа', value: avgTime },
-    { icon: 'bi bi-moon-stars-fill', label: 'Любимое время суток', value: favTime },
+    { icon: 'bi bi-lightning-fill', label: 'Лучшая серия', value: streak + ' подряд', chipClass: 'stats-chip stats-chip--success' },
+    { icon: 'bi bi-clock-history', label: 'Среднее время верного ответа', value: avgTime, chipClass: 'stats-chip stats-chip--warning' },
+    { icon: 'bi bi-moon-stars-fill', label: 'Любимое время суток', value: favTime, chipClass: 'stats-chip' },
   ];
 
   cards.forEach(function(c) {
@@ -366,7 +366,7 @@ function renderStatCards(stats) {
       '<div class="card chart-card h-100"><div class="card-body text-center">' +
       '<div class="display-6 mb-2" style="color:var(--color-accent)"><i class="' + c.icon + '"></i></div>' +
       '<div class="small text-body-secondary mb-1">' + c.label + '</div>' +
-      '<div class="fw-bold fs-5">' + c.value + '</div>' +
+      '<div class="' + c.chipClass + '">' + c.value + '</div>' +
       '</div></div>';
     rowInner.append(col);
   });

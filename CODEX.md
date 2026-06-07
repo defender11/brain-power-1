@@ -52,8 +52,8 @@
 | `js/stats.js` | #80 пагинация истории | done |
 | `scss/_game.scss`, `scss/_hero.scss` | #89 Game screen — visionOS focus | done |
 | `scss/_stats.scss`, `scss/_alphabet.scss` | #90 Статистика и алфавит в glass-стиле | done |
-| `scss/_stats.scss` | #92 chart-card → glass-card миксин | pending |
-| `scss/_stats.scss`, `js/stats.js` | #93 подключить stats-chip в renderStats | pending |
+| `scss/_stats.scss` | #92 chart-card → glass-card миксин | done |
+| `scss/_stats.scss`, `js/stats.js` | #93 подключить stats-chip в renderStats | done |
 
 ---
 
