@@ -1,6 +1,24 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
+.chart-card {
+  @include m.card-base(20px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06)),
+    var(--color-surface);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 20px 48px rgba(31, 42, 34, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+[data-bs-theme="dark"] .chart-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    var(--color-surface);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
 .stats-entry {
   border: 0;
   border-radius: 20px;
@@ -12,6 +30,34 @@
   }
 
   &__plate { font-size: 1.05rem; }
+}
+
+.stats-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(31, 42, 34, 0.08);
+
+  &--success {
+    color: #136c44;
+    background: rgba(67, 209, 122, 0.18);
+  }
+
+  &--danger {
+    color: #a93a3a;
+    background: rgba(255, 107, 107, 0.18);
+  }
+
+  &--warning {
+    color: #9a7308;
+    background: rgba(255, 193, 7, 0.2);
+  }
 }
 
 [data-bs-theme="dark"] {
@@ -33,6 +79,25 @@
         background: rgba(255, 255, 255, 0.04);
         border-color: rgba(214, 224, 211, 0.16) rgba(214, 224, 211, 0.16) var(--color-surface-alt);
       }
+    }
+  }
+
+  .stats-chip {
+    border-color: rgba(255, 255, 255, 0.08);
+
+    &--success {
+      color: #b8f0c8;
+      background: rgba(67, 209, 122, 0.16);
+    }
+
+    &--danger {
+      color: #ffc0c0;
+      background: rgba(255, 107, 107, 0.14);
+    }
+
+    &--warning {
+      color: #ffe08c;
+      background: rgba(255, 193, 7, 0.14);
     }
   }
 }

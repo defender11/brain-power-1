@@ -50,6 +50,10 @@
 | `js/settings.js` | #78 страна не выбрана после сборки | done |
 | `js/settings.js` | #79 сохранение настроек запускает счётчик | done |
 | `js/stats.js` | #80 пагинация истории | done |
+| `scss/_game.scss`, `scss/_hero.scss` | #89 Game screen — visionOS focus | done |
+| `scss/_stats.scss`, `scss/_alphabet.scss` | #90 Статистика и алфавит в glass-стиле | done |
+| `scss/_stats.scss` | #92 chart-card → glass-card миксин | pending |
+| `scss/_stats.scss`, `js/stats.js` | #93 подключить stats-chip в renderStats | pending |
 
 ---
 
@@ -1463,6 +1467,89 @@ export function renderAlphabet() { ... }
 ```
 
 После конвертации в `index.html` убрать все `<script src="js/*.js">` и `<link href="css/*.css">` для наших файлов. HtmlWebpackPlugin вставит `<script src="bundle.js">` автоматически.
+
+---
+
+## Задача #92 — `_stats.scss`: заменить card-base на glass-card в .chart-card
+
+**Проблема:** `.chart-card` использует `@include m.card-base(20px)`, а затем вручную переопределяет `background`, `border-color`, `box-shadow` — это дублирование стилей из миксина `glass-card`, который уже делает всё нужное.
+
+**Что изменить в `scss/_stats.scss`:**
+
+```scss
+// Было:
+.chart-card {
+  @include m.card-base(20px);
+  background:
+    linear-gradient(...),
+    var(--color-surface);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: ...;
+}
+
+// Стало:
+.chart-card {
+  @include m.glass-card(20px);
+}
+```
+
+Переопределения `background`/`border-color`/`box-shadow` для `.chart-card` убрать — `glass-card` уже применяет `--glass-bg`, `--glass-border`, `--glass-shadow`. Блок `[data-bs-theme="dark"] .chart-card` — тоже убрать (dark-версия уже в токенах).
+
+---
+
+## Задача #93 — `stats.js`: подключить .stats-chip в renderStats
+
+**Проблема:** CSS-компонент `.stats-chip` / `.stats-chip--success/danger/warning` определён в `_stats.scss` итерации 4, но `stats.js` его не использует — классы мёртвые.
+
+**Что добавить в `js/stats.js`:**
+
+В `renderStats()` (или отдельной функцией `renderSummary()`) перед списком истории вывести блок сводки:
+
+```js
+function renderSummary(stats) {
+  const el = document.getElementById('stats-summary');
+  if (!el) return;
+
+  const total   = stats.length;
+  const correct = stats.filter(e => e.result === 'correct').length;
+  const wrong   = stats.filter(e => e.result === 'wrong').length;
+  const timeout = stats.filter(e => e.result === 'timeout').length;
+
+  // Лучшая серия (max consecutive correct)
+  let best = 0, cur = 0;
+  stats.forEach(e => { e.result === 'correct' ? (cur++, best = Math.max(best, cur)) : (cur = 0); });
+
+  // Среднее время правильных
+  const correctEntries = stats.filter(e => e.result === 'correct' && e.timeSpent);
+  const avgTime = correctEntries.length
+    ? (correctEntries.reduce((s, e) => s + e.timeSpent, 0) / correctEntries.length).toFixed(1)
+    : '—';
+
+  el.innerHTML = `
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <span class="stats-chip stats-chip--success">
+        <i class="bi bi-check-circle-fill"></i> ${correct} верно
+      </span>
+      <span class="stats-chip stats-chip--danger">
+        <i class="bi bi-x-circle-fill"></i> ${wrong} ошибок
+      </span>
+      <span class="stats-chip stats-chip--warning">
+        <i class="bi bi-clock-fill"></i> ${timeout} таймаутов
+      </span>
+      <span class="stats-chip">
+        <i class="bi bi-trophy-fill"></i> серия: ${best}
+      </span>
+      <span class="stats-chip">
+        <i class="bi bi-stopwatch"></i> avg: ${avgTime}с
+      </span>
+    </div>
+  `;
+}
+```
+
+**В `index.html`** — добавить `<div id="stats-summary"></div>` перед `<div id="stats-list"></div>` внутри pane истории.
+
+**Вызов:** `renderSummary(loadStats())` в начале `renderStats()`.
 
 ---
 

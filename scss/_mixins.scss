@@ -71,6 +71,16 @@
   }
 }
 
+// ─── Glass card ────────────────────────────────────────────────────────────────
+// Frosted glass variant — uses glass CSS custom properties from _variables.scss.
+@mixin glass-card($radius: 20px) {
+  border: 1px solid var(--glass-border);
+  border-radius: $radius;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--glass-shadow);
+}
+
 // ─── Rise-in animation ────────────────────────────────────────────────────────
 // Applies the entrance animation to any element.
 @mixin rise-in($duration: 480ms) {

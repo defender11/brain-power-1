@@ -40,6 +40,8 @@
 | `scss/_alphabet.scss`, `scss/_theme.scss` | #82 алфавит в тёмном режиме — контраст и читаемость | done |
 | `scss/_game.scss` | #83 лишние отступы в #game до старта игры | done |
 | `js/stats.js` | #84 графики в тёмном режиме — Chart.js defaults | done |
+| `scss/_cards.scss`, `scss/_mixins.scss` | #87 Frosted glass карточки — `backdrop-filter`, `--glass-bg`, `--glass-border`, `border-radius: 20px` | done |
+| `scss/_nav.scss` | #88 Floating glass nav bar — floating pill/bar, `backdrop-filter: blur(20px)`, `border-radius: 20px`, `env(safe-area-inset-bottom)` | done |
 
 ---
 

@@ -2,7 +2,7 @@
 @use 'mixins' as m;
 
 .focus-card {
-  @include m.card-base(v.$radius-lg);
+  @include m.glass-card(v.$radius-lg);
   width: min(100%, 720px);
   padding: 24px;
   animation: rise-in 600ms ease both;
@@ -15,7 +15,7 @@
 }
 
 .panel {
-  @include m.card-base;
+  @include m.glass-card;
   padding: 18px;
 
   &--soft {
@@ -28,7 +28,7 @@
 }
 
 .info-card {
-  @include m.card-base(24px);
+  @include m.glass-card(24px);
   padding: 20px;
 
   &__icon {
@@ -48,7 +48,7 @@
 }
 
 .chart-card {
-  @include m.card-base;
+  @include m.glass-card;
 }
 
 .game-hint {
@@ -58,7 +58,7 @@
   max-width: 760px;
   margin: 0 auto;
   padding: 18px 20px;
-  @include m.card-base;
+  @include m.glass-card;
 
   &__icon {
     @include m.icon-badge;
