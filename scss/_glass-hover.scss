@@ -1,0 +1,152 @@
+// ─── macOS 26.5 / iOS 26 Liquid Glass — hover effects ────────────────────────
+//
+// Components:
+//   1. Cursor-following specular highlight (::after radial gradient)
+//   2. Border brightening on hover (border-color shifts)
+//   3. Spring lift + scale for interactive cards
+//   4. Press / active spring-back
+//
+// JS sets: .gl--lit class + --gl-x / --gl-y CSS custom props on each element.
+
+// ─── Stacking context + clip ──────────────────────────────────────────────────
+// overflow:hidden clips the specular to the rounded border.
+// isolation:isolate prevents z-index bleed from children.
+
+.game-card-btn,
+.focus-card {
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+.nav__tab {
+  position: relative;
+  overflow: hidden;
+}
+
+// ─── Specular overlay (shared) ────────────────────────────────────────────────
+.game-card-btn::after,
+.focus-card::after,
+.nav__tab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  // Smooth fade in/out
+  transition: opacity 0.28s ease;
+  // Above content, below focus rings
+  z-index: 1;
+}
+
+// ─── Gradient size per element type ──────────────────────────────────────────
+
+// Hub game cards — medium glow, warm specular
+.game-card-btn::after {
+  background: radial-gradient(
+    circle 110px at var(--gl-x, 50%) var(--gl-y, 50%),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.07) 45%,
+    transparent 72%
+  );
+}
+
+// Game focal area — large, soft specular
+.focus-card::after {
+  background: radial-gradient(
+    circle 180px at var(--gl-x, 50%) var(--gl-y, 50%),
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 52%,
+    transparent 80%
+  );
+}
+
+// Nav tabs — tight, bright specular (smaller surface)
+.nav__tab::after {
+  background: radial-gradient(
+    circle 58px at var(--gl-x, 50%) var(--gl-y, 50%),
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.07) 54%,
+    transparent 80%
+  );
+}
+
+// ─── Activate on lit state ────────────────────────────────────────────────────
+.game-card-btn.gl--lit::after,
+.focus-card.gl--lit::after,
+.nav__tab.gl--lit::after {
+  opacity: 1;
+}
+
+// ─── Game hub card — lift + accent ring on hover ──────────────────────────────
+.game-card-btn:hover,
+.game-card-btn:focus-visible {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.11),
+    0 2px 8px  rgba(0, 0, 0, 0.06),
+    0 0 0 2px  var(--color-accent);
+  outline: none;
+}
+
+.game-card-btn:active {
+  transform: scale(0.97) translateY(0);
+  transition: transform 0.10s ease;
+}
+
+// ─── Focus card — border brightens at cursor ──────────────────────────────────
+.focus-card.gl--lit {
+  border-color: rgba(255, 255, 255, 0.90);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 6px 28px rgba(0, 0, 0, 0.07);
+  transition:
+    border-color 0.22s ease,
+    box-shadow   0.22s ease;
+}
+
+// ─── Dark mode specular (darker environment = smaller glow needed) ─────────────
+[data-bs-theme="dark"] {
+  .game-card-btn::after {
+    background: radial-gradient(
+      circle 110px at var(--gl-x, 50%) var(--gl-y, 50%),
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.03) 45%,
+      transparent 72%
+    );
+  }
+
+  .focus-card::after {
+    background: radial-gradient(
+      circle 180px at var(--gl-x, 50%) var(--gl-y, 50%),
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(255, 255, 255, 0.02) 52%,
+      transparent 80%
+    );
+  }
+
+  .nav__tab::after {
+    background: radial-gradient(
+      circle 58px at var(--gl-x, 50%) var(--gl-y, 50%),
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.04) 54%,
+      transparent 80%
+    );
+  }
+
+  .focus-card.gl--lit {
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 6px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  .game-card-btn:hover,
+  .game-card-btn:focus-visible {
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.45),
+      0 2px 8px  rgba(0, 0, 0, 0.35),
+      0 0 0 2px  var(--color-accent);
+  }
+}

@@ -1,19 +1,41 @@
 @use 'variables' as v;
 
-// ─── Card shell ───────────────────────────────────────────────────────────────
-// Shared surface: border + background + blur + shadow.
-// Requires CSS custom properties from _variables.scss.
-@mixin card-base($radius: 22px) {
-  border: 1px solid var(--color-border);
+// ─── Soft card — Apple clean surface (no backdrop blur) ───────────────────────
+// Use for ALL content: panels, settings, stats, alphabet, hints.
+// Apple HIG: glass is reserved for navigation layer only.
+@mixin soft-card($radius: v.$radius-lg) {
   border-radius: $radius;
-  background: var(--color-surface);
-  backdrop-filter: var(--backdrop-blur);
-  box-shadow: var(--shadow-card);
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
+}
+
+// ─── Focus glass — lighter glass for the game focal element ───────────────────
+// Content glass: lower blur (28px), more opaque, Apple HIG-compliant.
+@mixin focus-glass($radius: v.$radius-lg) {
+  border-radius: $radius;
+  background: var(--focus-glass-bg);
+  backdrop-filter:         blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  border: 1px solid var(--focus-glass-border);
+  box-shadow: var(--focus-glass-shadow);
+}
+
+// ─── Nav liquid glass — full heavy glass (navigation layer only) ──────────────
+@mixin glass-card($radius: 20px) {
+  border-radius: $radius;
+  background: var(--glass-bg);
+  backdrop-filter:         blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow);
+  border-top:    1px solid var(--glass-border-hi);
+  border-left:   1px solid var(--glass-border-hi);
+  border-bottom: 1px solid var(--glass-border-lo);
+  border-right:  1px solid var(--glass-border-lo);
 }
 
 // ─── Icon badge ───────────────────────────────────────────────────────────────
-// Square icon container: accent background + accent color, flexible size.
-@mixin icon-badge($size: 44px, $radius: 14px, $font-size: 1.25rem) {
+@mixin icon-badge($size: 44px, $radius: 12px, $font-size: 1.25rem) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -27,11 +49,10 @@
 }
 
 // ─── Eyebrow pill ─────────────────────────────────────────────────────────────
-// Small uppercase label badge used in hero and section headings.
 @mixin eyebrow {
   display: inline-block;
   margin-bottom: 10px;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   background: var(--color-accent-muted);
   color: var(--color-accent);
@@ -42,10 +63,8 @@
 }
 
 // ─── Primary button dark override ─────────────────────────────────────────────
-// Bootstrap's btn-primary is blue in light mode. In dark mode we override it
-// to use our accent green. Apply with [data-bs-theme="dark"] selector.
 @mixin dark-btn-primary {
-  color: #0f1713;
+  color: #0a1a12;
   background-color: var(--color-accent);
   border-color: var(--color-accent);
 
@@ -53,42 +72,24 @@
   &:focus-visible {
     background-color: #8bd3ac;
     border-color: #8bd3ac;
-    color: #0f1713;
+    color: #0a1a12;
   }
 }
 
 // ─── Outline ghost button dark override ───────────────────────────────────────
-// For secondary outline buttons (pause, clear-stats) in dark mode.
 @mixin dark-btn-outline {
-  color: #dce6d9;
-  border-color: rgba(220, 230, 217, 0.26);
+  color: var(--color-text);
+  border-color: var(--color-border);
 
   &:hover,
   &:focus-visible {
-    color: #0f1713;
-    background: #dce6d9;
-    border-color: #dce6d9;
+    color: #0a1a12;
+    background: var(--color-text);
+    border-color: var(--color-text);
   }
 }
 
-// ─── Liquid Glass ──────────────────────────────────────────────────────────────
-// Replicates macOS/visionOS liquid glass: directional specular border,
-// strong backdrop blur + saturation boost, layered depth shadow.
-@mixin glass-card($radius: 20px) {
-  border-radius: $radius;
-  background: var(--glass-bg);
-  backdrop-filter:         blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  box-shadow: var(--glass-shadow);
-  // Asymmetric border: bright top-left edge (light source), dim bottom-right
-  border-top:    1px solid var(--glass-border-hi);
-  border-left:   1px solid var(--glass-border-hi);
-  border-bottom: 1px solid var(--glass-border-lo);
-  border-right:  1px solid var(--glass-border-lo);
-}
-
-// ─── Rise-in animation ────────────────────────────────────────────────────────
-// Applies the entrance animation to any element.
+// ─── Rise-in ──────────────────────────────────────────────────────────────────
 @mixin rise-in($duration: 480ms) {
   animation: rise-in $duration ease both;
 }

@@ -1,33 +1,36 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
+// ─── Dark mode overrides — Apple neutral palette ───────────────────────────────
+
 [data-bs-theme="dark"] {
   .text-body-secondary,
   .stats-entry .text-muted {
     color: var(--color-text-muted) !important;
   }
 
+  // ── Form inputs — Apple dark: light on dark, neutral tones ────────────────
   .form-control,
   .form-select {
-    background: #f3f6f1;
-    color: #172019;
-    border-color: rgba(22, 32, 25, 0.16);
+    background: #2c2c2e;     // Apple tertiary grouped background
+    color: var(--color-text);
+    border-color: rgba(255, 255, 255, 0.12);
 
     &::placeholder {
-      color: #667267;
+      color: #636366;         // Apple quaternary text
     }
 
     &:focus {
-      background: #fcfdfb;
-      color: #172019;
-      border-color: rgba(116, 198, 157, 0.7);
-      box-shadow: 0 0 0 0.25rem rgba(116, 198, 157, 0.22);
+      background: #3a3a3c;   // slightly lighter on focus
+      color: var(--color-text);
+      border-color: rgba(116, 198, 157, 0.6);
+      box-shadow: 0 0 0 3px rgba(116, 198, 157, 0.18);
     }
   }
 
   .form-check-input {
     background-color: rgba(255, 255, 255, 0.08);
-    border-color: rgba(214, 224, 211, 0.3);
+    border-color: rgba(255, 255, 255, 0.18);
 
     &:checked {
       background-color: var(--color-accent);
@@ -35,19 +38,22 @@
     }
   }
 
+  // Answer input uses same scheme
   #answer-input {
-    background: #f7faf6;
-    color: #111714;
+    background: #2c2c2e;
+    color: var(--color-text);
   }
 
   hr {
-    border-color: rgba(214, 224, 211, 0.14);
+    border-color: rgba(255, 255, 255, 0.09);
     opacity: 1;
   }
 
   .alert-secondary {
     color: var(--color-text);
     background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(214, 224, 211, 0.14);
+    border-color: rgba(255, 255, 255, 0.09);
   }
+
+
 }

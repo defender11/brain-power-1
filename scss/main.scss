@@ -9,5 +9,7 @@
 @use 'game';        // game section, timer, answer input
 @use 'stats';       // statistics section
 @use 'alphabet';    // alphabet reference section
-@use 'plate';       // license plate component
-@use 'theme';       // Bootstrap dark-mode overrides (last)
+@use 'plate';        // license plate component
+@use 'tabs';         // Apple segmented control (settings/stats nav-tabs)
+@use 'glass-hover';  // macOS 26.5 cursor-following specular hover effects
+@use 'theme';        // Bootstrap dark-mode overrides (last)

@@ -1,11 +1,13 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
+// ─── Focus card — game focal element, light glass ─────────────────────────────
+// Apple-style: lighter glass than nav, mostly opaque, clean borders.
 .focus-card {
-  @include m.glass-card(v.$radius-lg);
+  @include m.focus-glass(v.$radius-lg);
   width: min(100%, 720px);
   padding: 24px;
-  animation: rise-in 600ms ease both;
+  animation: rise-in 500ms ease both;
 
   &__plate {
     display: flex;
@@ -14,9 +16,10 @@
   }
 }
 
+// ─── Panel — clean Apple grouped container ────────────────────────────────────
 .panel {
-  @include m.glass-card;
-  padding: 18px;
+  @include m.soft-card;
+  padding: 20px;
 
   &--soft {
     background: var(--color-surface-alt);
@@ -24,48 +27,57 @@
 }
 
 .settings-grid .panel {
-  animation: rise-in 520ms ease both;
+  animation: rise-in 400ms ease both;
 }
 
+// ─── Info card — icon + title + text ─────────────────────────────────────────
 .info-card {
-  @include m.glass-card(24px);
+  @include m.soft-card;
   padding: 20px;
 
   &__icon {
-    @include m.icon-badge(48px, 16px, 1.4rem);
+    @include m.icon-badge(48px, 12px, 1.4rem);
     margin-bottom: 14px;
   }
 
   &__title {
-    margin: 0 0 8px;
-    font-size: 1.05rem;
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
   }
 
   &__text {
     margin: 0;
     color: var(--color-text-muted);
+    font-size: 0.9375rem;  // 15px Apple secondary text
+    line-height: 1.5;
   }
 }
 
+// ─── Chart card ───────────────────────────────────────────────────────────────
 .chart-card {
-  @include m.glass-card;
+  @include m.soft-card;
 }
 
+// ─── Game hint ────────────────────────────────────────────────────────────────
 .game-hint {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  max-width: 760px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 18px 20px;
-  @include m.glass-card;
+  padding: 16px 18px;
+  @include m.soft-card;
 
   &__icon {
-    @include m.icon-badge;
+    @include m.icon-badge(40px, 10px, 1.15rem);
+    flex-shrink: 0;
   }
 
   &__text {
     color: var(--color-text-muted);
+    font-size: 0.9375rem;
     line-height: 1.55;
   }
 }

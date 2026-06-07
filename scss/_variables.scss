@@ -1,66 +1,74 @@
 // ─── SCSS compile-time variables ─────────────────────────────────────────────
-// Used inside mixins and functions. Runtime theming uses CSS custom properties
-// below — both light and dark values live in :root / [data-bs-theme="dark"].
 
-// Typography
+// Typography — SF Pro (Apple system font)
 $font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
 
-// Colors (light)
+// Colors
 $color-accent-light:   #1d7a5d;
-$color-bg-light:       #f2efe8;
-$color-text-light:     #1f2a22;
+$color-bg-light:       #f5f5f7;   // Apple standard background
+$color-text-light:     #1d1d1f;   // Apple near-black (no green tint)
 
-// Colors (dark)
 $color-accent-dark:    #74c69d;
-$color-bg-dark:        #101612;
-$color-text-dark:      #edf2eb;
+$color-bg-dark:        #000000;   // Apple dark mode body
+$color-text-dark:      #f5f5f7;   // Apple white
 
-// Shape
-$radius:               8px;
-$radius-lg:            28px;
-$radius-pill:          999px;
+// Shape — Apple HIG values
+$radius:               10px;      // base: inputs, chips
+$radius-lg:            16px;      // cards: Apple uses 14-18px
+$radius-pill:          999px;     // tags / eyebrows only
 
-// Breakpoint
-$bp-lg:                992px;
+$bp-lg: 992px;
 
 // ─── CSS custom properties ────────────────────────────────────────────────────
-// Runtime tokens — override in [data-bs-theme="dark"] for automatic theming.
 
 :root {
-  // Palette
-  --color-bg:           #f2efe8;
-  --color-surface:      rgba(255, 252, 245, 0.82);
-  --color-surface-alt:  rgba(255, 252, 245, 0.70);
-  --color-border:       rgba(31, 42, 34, 0.08);
+  // ── Core palette ──────────────────────────────────────────────────────────
+  --color-bg:           #{$color-bg-light};
+  --color-surface:      #ffffff;
+  --color-surface-alt:  #f5f5f7;
+  --color-border:       rgba(0, 0, 0, 0.09);
   --color-text:         #{$color-text-light};
-  --color-text-muted:   #6b746d;
+  --color-text-muted:   #6e6e73;  // Apple secondary text
   --color-accent:       #{$color-accent-light};
   --color-accent-muted: rgba(29, 122, 93, 0.12);
-  --color-correct:      #16803c;
+  --color-correct:      #1a7a3c;
   --color-wrong:        #c93636;
 
-  // Chart
-  --color-chart-correct: #43d17a;
-  --color-chart-wrong:   #ff6b6b;
-  --color-chart-timeout: #ffc107;
+  // ── Chart ─────────────────────────────────────────────────────────────────
+  --color-chart-correct: #34c759;  // Apple system green
+  --color-chart-wrong:   #ff3b30;  // Apple system red
+  --color-chart-timeout: #ff9500;  // Apple system orange
 
-  // Shape
+  // ── Shape ─────────────────────────────────────────────────────────────────
   --radius:      #{$radius};
   --radius-lg:   #{$radius-lg};
   --radius-pill: #{$radius-pill};
 
-  // Shadow
-  --shadow-soft: 0 20px 45px rgba(58, 67, 52, 0.12);
-  --shadow-card: 0 10px 24px rgba(58, 67, 52, 0.09);
+  // ── Shadow — Apple-style subtle elevation ─────────────────────────────────
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.07);
+  --shadow-card: 0 2px 8px  rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.04);
 
-  // Blur
-  --backdrop-blur: blur(10px);
+  // ── Surface — clean Apple content cards (NO heavy backdrop blur) ───────────
+  --surface-bg:     #ffffff;
+  --surface-border: rgba(0, 0, 0, 0.09);
+  --surface-shadow:
+    0 2px 8px  rgba(0, 0, 0, 0.06),
+    0 0 1px    rgba(0, 0, 0, 0.04);
 
-  // Typography (overrides Bootstrap font stack)
-  --bs-font-sans-serif: #{$font-family};
-  --bs-body-font-family: var(--bs-font-sans-serif);
+  // ── Focus card glass — lighter than nav (content-area glass) ──────────────
+  --focus-glass-bg:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.90) 0%,
+      rgba(255, 255, 255, 0.80) 100%
+    );
+  --focus-glass-border:  rgba(255, 255, 255, 0.70);
+  --focus-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 20px rgba(0, 0, 0, 0.06),
+    0 1px 4px  rgba(0, 0, 0, 0.04);
 
-  // Liquid Glass
+  // ── Navigation Liquid Glass (heavy — Apple: glass reserved for nav) ────────
   --glass-blur:      60px;
   --glass-saturate:  1.8;
   --glass-bg:
@@ -70,7 +78,6 @@ $bp-lg:                992px;
       rgba(255, 255, 255, 0.10) 50%,
       rgba(255, 255, 255, 0.04) 100%
     );
-  --glass-border:    rgba(255, 255, 255, 0.68);
   --glass-border-hi: rgba(255, 255, 255, 0.68);
   --glass-border-lo: rgba(255, 255, 255, 0.16);
   --glass-radius:    20px;
@@ -80,27 +87,55 @@ $bp-lg:                992px;
     0 20px 64px  rgba(0, 0, 0, 0.06),
     inset 0  1px 0 rgba(255, 255, 255, 0.90),
     inset 0 -1px 0 rgba(0,   0,   0,   0.03);
+
+  // ── Typography ────────────────────────────────────────────────────────────
+  --bs-font-sans-serif:   #{$font-family};
+  --bs-body-font-family:  var(--bs-font-sans-serif);
+  --bs-body-color:        var(--color-text);
+  --bs-body-font-size:    17px;         // Apple base
+  --bs-body-line-height:  1.52941;      // Apple body line-height
 }
 
 [data-bs-theme="dark"] {
+  // ── Core palette (dark) ───────────────────────────────────────────────────
   --color-bg:           #{$color-bg-dark};
-  --color-surface:      rgba(23, 31, 27, 0.74);
-  --color-surface-alt:  rgba(20, 27, 24, 0.82);
-  --color-border:       rgba(255, 255, 255, 0.08);
+  --color-surface:      #1c1c1e;   // Apple grouped bg dark
+  --color-surface-alt:  #2c2c2e;   // Apple tertiary bg dark
+  --color-border:       rgba(255, 255, 255, 0.09);
   --color-text:         #{$color-text-dark};
-  --color-text-muted:   #b7c4b5;
+  --color-text-muted:   #98989d;   // Apple dark secondary text
   --color-accent:       #{$color-accent-dark};
   --color-accent-muted: rgba(116, 198, 157, 0.16);
-  --color-correct:      #7ee081;
-  --color-wrong:        #ff8f8f;
+  --color-correct:      #30d158;   // Apple system green dark
+  --color-wrong:        #ff453a;   // Apple system red dark
 
-  --color-chart-correct: #2ea85c;
-  --color-chart-wrong:   #e05555;
-  --color-chart-timeout: #d4a017;
+  --color-chart-correct: #30d158;
+  --color-chart-wrong:   #ff453a;
+  --color-chart-timeout: #ff9f0a;
 
-  --shadow-card: 0 18px 38px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.5);
 
-  // Liquid Glass (dark)
+  // ── Surface (dark) ────────────────────────────────────────────────────────
+  --surface-bg:     #1c1c1e;
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --surface-shadow:
+    0 2px 8px  rgba(0, 0, 0, 0.4),
+    0 0 1px    rgba(0, 0, 0, 0.5);
+
+  // ── Focus card glass (dark) ───────────────────────────────────────────────
+  --focus-glass-bg:
+    linear-gradient(
+      160deg,
+      rgba(44, 44, 46, 0.90) 0%,
+      rgba(28, 28, 30, 0.88) 100%
+    );
+  --focus-glass-border:  rgba(255, 255, 255, 0.12);
+  --focus-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 1px 4px  rgba(0, 0, 0, 0.4);
+
+  // ── Navigation Liquid Glass (dark) ────────────────────────────────────────
   --glass-blur:      60px;
   --glass-saturate:  2.0;
   --glass-bg:
@@ -110,7 +145,6 @@ $bp-lg:                992px;
       rgba(255, 255, 255, 0.05) 50%,
       rgba(255, 255, 255, 0.02) 100%
     );
-  --glass-border:    rgba(255, 255, 255, 0.26);
   --glass-border-hi: rgba(255, 255, 255, 0.26);
   --glass-border-lo: rgba(255, 255, 255, 0.05);
   --glass-shadow:

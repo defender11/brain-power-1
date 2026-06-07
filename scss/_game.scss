@@ -2,108 +2,97 @@
 @use 'mixins' as m;
 
 .focus-tips {
-  max-width: 1040px;
+  max-width: 720px;
 }
-
 
 #game [hidden] {
   display: none !important;
   margin: 0 !important;
 }
 
+// ─── Timer bar ────────────────────────────────────────────────────────────────
 .timer {
   width: 100%;
-  height: 8px;
+  height: 6px;
   background: var(--color-accent-muted);
   border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
-#timer-bar {
+#timer-bar,
+#card-timer-bar {
   width: calc(var(--progress, 1) * 100%);
   height: 100%;
-  background: var(--color-accent);
+  background: linear-gradient(90deg, var(--color-accent), #30d158);
+  border-radius: inherit;
   transition: width 180ms linear;
-
-  [data-bs-theme="dark"] & {
-    background: linear-gradient(90deg, var(--color-accent) 0%, #95d5b2 100%);
-  }
 }
 
-.answer .form-control,
+// ─── Answer row ───────────────────────────────────────────────────────────────
+.answer .form-control {
+  min-height: 56px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  border-radius: v.$radius !important;
+}
+
 .answer .btn {
-  border-radius: 16px;
+  border-radius: v.$radius !important;
 }
 
 .form-control,
 .form-select {
-  border-radius: 16px;
-}
-
-.answer .form-control {
-  min-height: 60px;
-  font-size: 1.35rem;
+  border-radius: v.$radius;
 }
 
 #submit-btn { padding-inline: 1.4rem; }
 
-#start-btn {
+// ─── Start button — Apple primary CTA ────────────────────────────────────────
+// Rounded rectangle (NOT pill) — Apple button style
+%start-btn-base {
   border: 0;
-  background-image: linear-gradient(135deg, var(--color-accent) 0%, #8ed8b0 100%);
+  border-radius: 14px;         // Apple button radius
+  font-size: 1.0625rem;        // 17px Apple base
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  background-image: linear-gradient(165deg, var(--color-accent) 0%, #2aaa7e 100%);
   box-shadow:
-    0 18px 34px rgba(29, 122, 93, 0.24),
-    0 0 0 1px rgba(255, 255, 255, 0.26) inset;
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 6px 20px rgba(29, 122, 93, 0.22);
+  transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.14s ease;
 
   &:hover,
   &:focus-visible {
-    background-image: linear-gradient(135deg, #2a8f6f 0%, #9fe0be 100%);
+    filter: brightness(1.06);
     box-shadow:
-      0 22px 40px rgba(29, 122, 93, 0.28),
-      0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+      0 1px 0 rgba(255, 255, 255, 0.28) inset,
+      0 10px 28px rgba(29, 122, 93, 0.30);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    filter: brightness(0.96);
+    transform: scale(0.98) translateY(0);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.18) inset,
+      0 2px 8px rgba(29, 122, 93, 0.18);
   }
 }
 
-#result-message { min-height: 1.5em; }
+#start-btn      { @extend %start-btn-base; }
+#card-start-btn { @extend %start-btn-base; }
 
+// ─── Result messages ──────────────────────────────────────────────────────────
+#result-message { min-height: 1.5em; font-size: 1rem; }
 #result-message.result--correct { color: var(--color-correct); }
 #result-message.result--wrong   { color: var(--color-wrong); }
 #result-message.result--timeout { color: var(--color-text-muted); }
 
-// ─── Card result ─────────────────────────────────────────────────────────────
-#card-result { min-height: 1.5em; }
+#card-result { min-height: 1.5em; font-size: 1rem; }
 #card-result.result--correct { color: var(--color-correct); }
 #card-result.result--wrong   { color: var(--color-wrong); }
 
-// ─── Card timer bar ──────────────────────────────────────────────────────────
-#card-timer-bar {
-  width: calc(var(--progress, 1) * 100%);
-  height: 100%;
-  background: var(--color-accent);
-  transition: width 180ms linear;
-
-  [data-bs-theme="dark"] & {
-    background: linear-gradient(90deg, var(--color-accent) 0%, #95d5b2 100%);
-  }
-}
-
-// ─── Card start button ───────────────────────────────────────────────────────
-#card-start-btn {
-  border: 0;
-  background-image: linear-gradient(135deg, var(--color-accent) 0%, #8ed8b0 100%);
-  box-shadow:
-    0 18px 34px rgba(29, 122, 93, 0.24),
-    0 0 0 1px rgba(255, 255, 255, 0.26) inset;
-
-  &:hover,
-  &:focus-visible {
-    background-image: linear-gradient(135deg, #2a8f6f 0%, #9fe0be 100%);
-    box-shadow:
-      0 22px 40px rgba(29, 122, 93, 0.28),
-      0 0 0 1px rgba(255, 255, 255, 0.3) inset;
-  }
-}
-
-// ─── Card inputs ─────────────────────────────────────────────────────────────
+// ─── Card inputs ──────────────────────────────────────────────────────────────
 .card-inputs {
   display: flex;
   gap: 8px;
@@ -113,82 +102,86 @@
     width: 72px;
     min-width: 0;
     padding-inline: 6px;
-    font-size: 1.25rem;
-    font-family: 'Courier New', monospace;
-    letter-spacing: 0.05em;
-    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    letter-spacing: 0.04em;
+    border-radius: v.$radius;
+    text-align: center;
   }
 }
 
-// ─── Bank card visual ────────────────────────────────────────────────────────
+// ─── Bank card visual ─────────────────────────────────────────────────────────
 .bank-card {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 28px 24px;
-  width: min(100%, 420px);
+  width: min(100%, 400px);
   margin: 0 auto;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 20px 48px rgba(0, 0, 0, 0.5);
 
   &__number {
-    font-family: 'Courier New', monospace;
-    font-size: clamp(0.95rem, 4.2vw, 1.45rem);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: #fff;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    font-size: clamp(0.9rem, 4vw, 1.35rem);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #ffffff;
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
   }
 }
 
-// ─── Game Hub ────────────────────────────────────────────────────────────────
+// ─── Game Hub ─────────────────────────────────────────────────────────────────
 .game-hub__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-  width: min(100%, 720px);
+  gap: 16px;
+  width: min(100%, 680px);
   margin: 0 auto;
 }
 
+// ─── Game hub card — Apple feature card style ─────────────────────────────────
 .game-card-btn {
-  @include m.glass-card(v.$radius-lg);
+  @include m.soft-card;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding: 28px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  gap: 6px;
+  padding: 24px 20px;
   cursor: pointer;
   text-align: left;
-  transition: transform 120ms ease, box-shadow 180ms ease;
-  animation: rise-in 420ms ease both;
+  transition:
+    box-shadow  0.20s ease,
+    transform   0.20s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: rise-in 400ms ease both;
 
-  &:hover,
-  &:focus-visible {
-    transform: translateY(-4px);
-    box-shadow: 0 28px 60px rgba(29, 122, 93, 0.22), 0 0 0 2px var(--color-accent);
-    outline: none;
-  }
+  // hover + active states live in _glass-hover.scss (specular + spring)
 
   &__icon {
-    font-size: 2.2rem;
+    font-size: 2rem;
     color: var(--color-accent);
     margin-bottom: 4px;
   }
 
   &__title {
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-size: 1.0625rem;     // 17px
+    font-weight: 600;
     color: var(--color-text);
+    letter-spacing: -0.01em;
   }
 
   &__desc {
-    font-size: 0.88rem;
+    font-size: 0.875rem;      // 14px Apple small text
     color: var(--color-text-muted);
     line-height: 1.5;
+    margin-top: 2px;
   }
 }
 
+// ─── Dark mode overrides ──────────────────────────────────────────────────────
 [data-bs-theme="dark"] {
   #start-btn,
   #submit-btn,

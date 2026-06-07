@@ -8,6 +8,8 @@ import { initAlphabet, renderAlphabet } from './alphabet.js';
 import { applyTranslations } from './i18n.js';
 import { initGameHub } from './game-hub.js';
 import { initCardGame } from './games/card.js';
+import { initGlassHover } from './glass-hover.js';
+import { initTabIndicators } from './tab-indicator.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const settings = loadSettings();
@@ -19,6 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initAlphabet();
   initGameHub();
   initCardGame();
+  initGlassHover();
+  initTabIndicators();
   initClock();
   initLangSelector();
 });

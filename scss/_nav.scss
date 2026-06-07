@@ -1,5 +1,6 @@
 @use 'variables' as v;
 
+// ─── App Nav — iOS 26 Liquid Glass pill ───────────────────────────────────────
 .app-nav {
   position: fixed;
   left: 16px;
@@ -8,7 +9,7 @@
   z-index: 1030;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 8px;
   padding: 10px;
   padding-bottom: calc(10px + env(safe-area-inset-bottom));
   border-radius: var(--glass-radius);
@@ -20,41 +21,125 @@
   border-left:   1px solid var(--glass-border-hi);
   border-right:  1px solid var(--glass-border-hi);
   border-bottom: 1px solid var(--glass-border-lo);
+  // scroll-shrink spring
+  transition:
+    padding 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+    gap     0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+// ─── Sliding indicator — the glass capsule that flows between tabs ─────────────
+// One element, positioned absolutely, animated via transform: translate().
+// Active tab is transparent — indicator provides the glass appearance.
+.nav__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 0;
+
+  // Liquid Glass capsule (same as old active tab)
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    0 2px 8px  rgba(0, 0, 0, 0.07),
+    0 4px 16px rgba(0, 0, 0, 0.04);
+  backdrop-filter:         blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+
+  // Hidden until JS initializes position (avoids flash at 0,0)
+  opacity: 0;
+  transition: opacity 0.18s ease;
+
+  // Spring slide — transform handles position, no layout thrash
+  &[data-ready] {
+    opacity: 1;
+    transition:
+      transform  0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+      width      0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+      height     0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity    0.18s ease;
+  }
+}
+
+[data-bs-theme="dark"] .nav__indicator {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 2px 8px  rgba(0, 0, 0, 0.30),
+    0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+// ─── Nav tab ──────────────────────────────────────────────────────────────────
 .nav__tab {
   min-width: 0;
   display: flex;
-  min-height: 62px;
+  min-height: 60px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  border-radius: 18px;
-  border-width: 1px;
+  gap: 3px;
+  border-radius: 14px;
+  border: 1px solid transparent;
   font-weight: 600;
+  // tabs sit above indicator
+  position: relative;
+  z-index: 1;
+  transition:
+    color   0.22s ease,
+    transform 0.14s ease;
 
   &:not(.nav__tab--active) {
     color: var(--color-text-muted);
-    background-color: transparent;
-    border-color: var(--color-border);
+    background: transparent;
   }
 
+  // Active tab: transparent — indicator provides glass behind it
   &.nav__tab--active {
-    color: #0f1713;
-    background-color: var(--color-accent);
-    border-color: var(--color-accent);
+    color: var(--color-text);
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    // No backdrop-filter — indicator handles glass
+  }
+
+  &:active {
+    transform: scale(0.90);
   }
 }
 
-.nav__icon {
-  font-size: 1.1rem;
-}
+// ─── Nav icon / label ─────────────────────────────────────────────────────────
+.nav__icon  { font-size: 1.05rem; }
 
 .nav__label {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  max-height: 2em;
+  opacity: 1;
+  transition:
+    max-height 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity    0.22s ease,
+    font-size  0.28s ease;
 }
 
+// ─── Scroll-shrink (JS adds .nav--compact) ────────────────────────────────────
+.app-nav.nav--compact {
+  padding: 8px;
+  gap: 5px;
+
+  .nav__label {
+    max-height: 0;
+    opacity: 0;
+    font-size: 0;
+  }
+
+  .nav__tab { min-height: 48px; }
+}
+
+// ─── Desktop sidebar ──────────────────────────────────────────────────────────
 @media (min-width: v.$bp-lg) {
   .app-nav {
     top: 24px;
@@ -65,10 +150,23 @@
     grid-template-columns: 1fr;
     align-content: start;
     padding: 14px 10px;
-    border-radius: 30px;
+    border-radius: 28px;
   }
 
-  .nav__tab {
-    min-height: 84px;
+  .nav__tab      { min-height: 80px; border-radius: 16px; }
+  .nav__indicator { border-radius: 16px; }
+
+  // Desktop sidebar never compacts
+  .app-nav.nav--compact {
+    padding: 14px 10px;
+    gap: 8px;
+
+    .nav__label {
+      max-height: 2em;
+      opacity: 1;
+      font-size: 0.76rem;
+    }
+
+    .nav__tab { min-height: 80px; }
   }
 }

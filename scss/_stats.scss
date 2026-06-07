@@ -1,89 +1,70 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
+// ─── Chart card ───────────────────────────────────────────────────────────────
 .chart-card {
-  @include m.glass-card(20px);
+  @include m.soft-card;
 }
 
+// ─── Stats entry — Apple grouped list cell ────────────────────────────────────
 .stats-entry {
   border: 0;
-  border-radius: 20px;
-  background: var(--color-surface-alt);
-  box-shadow: none;
+  border-radius: v.$radius-lg;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
 
-  [data-bs-theme="dark"] & {
-    background: var(--color-surface);
-  }
-
-  &__plate { font-size: 1.05rem; }
+  &__plate { font-size: 1rem; font-weight: 500; }
 }
 
+// ─── Stats chips — Apple pill label style ─────────────────────────────────────
 .stats-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0.35rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;   // 13px Apple label
+  font-weight: 600;
   line-height: 1;
-  background: rgba(255, 255, 255, 0.56);
-  border: 1px solid rgba(31, 42, 34, 0.08);
-
-  &--success {
-    color: #136c44;
-    background: rgba(67, 209, 122, 0.18);
-  }
-
-  &--danger {
-    color: #a93a3a;
-    background: rgba(255, 107, 107, 0.18);
-  }
-
-  &--warning {
-    color: #9a7308;
-    background: rgba(255, 193, 7, 0.2);
-  }
+  border: 1px solid transparent;
 }
 
+.stats-chip--success {
+  color: var(--color-correct);
+  background: rgba(52, 199, 89, 0.12);
+  border-color: rgba(52, 199, 89, 0.20);
+}
+
+.stats-chip--danger {
+  color: var(--color-wrong);
+  background: rgba(255, 59, 48, 0.10);
+  border-color: rgba(255, 59, 48, 0.18);
+}
+
+.stats-chip--warning {
+  color: #9a6800;
+  background: rgba(255, 149, 0, 0.12);
+  border-color: rgba(255, 149, 0, 0.20);
+}
+
+// ─── Dark mode chip overrides ─────────────────────────────────────────────────
 [data-bs-theme="dark"] {
-  .nav-tabs {
-    border-bottom-color: rgba(214, 224, 211, 0.16);
-
-    .nav-link {
-      color: var(--color-text-muted);
-      border-color: transparent;
-
-      &:hover,
-      &:focus-visible {
-        color: var(--color-text);
-        border-color: rgba(214, 224, 211, 0.12);
-      }
-
-      &.active {
-        color: var(--color-text);
-        background: rgba(255, 255, 255, 0.04);
-        border-color: rgba(214, 224, 211, 0.16) rgba(214, 224, 211, 0.16) var(--color-surface-alt);
-      }
-    }
+  .stats-chip--success {
+    color: #30d158;
+    background: rgba(48, 209, 88, 0.14);
+    border-color: rgba(48, 209, 88, 0.22);
   }
 
-  .stats-chip {
-    border-color: rgba(255, 255, 255, 0.08);
+  .stats-chip--danger {
+    color: #ff453a;
+    background: rgba(255, 69, 58, 0.12);
+    border-color: rgba(255, 69, 58, 0.20);
+  }
 
-    &--success {
-      color: #b8f0c8;
-      background: rgba(67, 209, 122, 0.16);
-    }
-
-    &--danger {
-      color: #ffc0c0;
-      background: rgba(255, 107, 107, 0.14);
-    }
-
-    &--warning {
-      color: #ffe08c;
-      background: rgba(255, 193, 7, 0.14);
-    }
+  .stats-chip--warning {
+    color: #ff9f0a;
+    background: rgba(255, 159, 10, 0.14);
+    border-color: rgba(255, 159, 10, 0.22);
   }
 }
