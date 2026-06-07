@@ -38,19 +38,24 @@ body {
 body {
   margin: 0;
   color: var(--color-text);
+  // Rich mesh gradient — glass surfaces pick up and blur these colours.
   background:
-    radial-gradient(ellipse at 12% 0%,   rgba(160, 218, 192, 0.90) 0%, transparent 42%),
-    radial-gradient(ellipse at 88% 6%,   rgba(248, 220, 148, 0.75) 0%, transparent 40%),
-    radial-gradient(ellipse at 50% 100%, rgba(190, 228, 210, 0.60) 0%, transparent 52%),
+    radial-gradient(ellipse 70% 55% at 10%  2%,  rgba(29, 122, 93, 0.60) 0%,  transparent 100%),
+    radial-gradient(ellipse 55% 50% at 90%  4%,  rgba(240, 160, 40, 0.50) 0%, transparent 100%),
+    radial-gradient(ellipse 50% 55% at 92% 60%,  rgba(90, 120, 250, 0.35) 0%, transparent 100%),
+    radial-gradient(ellipse 50% 45% at  6% 82%,  rgba(210, 80, 220, 0.28) 0%, transparent 100%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(29, 122, 93, 0.40) 0%,  transparent 100%),
     linear-gradient(180deg, #f5f0e6 0%, #edf2ea 50%, #e8ede7 100%);
 }
 
 [data-bs-theme="dark"] {
   body {
     background:
-      radial-gradient(ellipse at 12% 0%,   rgba(64, 128, 92, 0.32)  0%, transparent 42%),
-      radial-gradient(ellipse at 86% 6%,   rgba(168, 128, 56, 0.22) 0%, transparent 38%),
-      radial-gradient(ellipse at 50% 96%,  rgba(40,  90, 66, 0.22)  0%, transparent 46%),
+      radial-gradient(ellipse 70% 55% at 10%  2%,  rgba(116, 198, 157, 0.34) 0%, transparent 100%),
+      radial-gradient(ellipse 55% 50% at 90%  4%,  rgba(210, 145, 45, 0.28) 0%, transparent 100%),
+      radial-gradient(ellipse 50% 55% at 92% 60%,  rgba(70, 100, 240, 0.22) 0%, transparent 100%),
+      radial-gradient(ellipse 50% 45% at  6% 82%,  rgba(180, 60, 210, 0.20) 0%, transparent 100%),
+      radial-gradient(ellipse 60% 40% at 50% 96%,  rgba(60, 110, 80, 0.26) 0%,  transparent 100%),
       linear-gradient(180deg, #111714 0%, #131a16 50%, #101512 100%);
   }
 }

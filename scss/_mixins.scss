@@ -71,14 +71,20 @@
   }
 }
 
-// ─── Glass card ────────────────────────────────────────────────────────────────
-// Frosted glass variant — uses glass CSS custom properties from _variables.scss.
+// ─── Liquid Glass ──────────────────────────────────────────────────────────────
+// Replicates macOS/visionOS liquid glass: directional specular border,
+// strong backdrop blur + saturation boost, layered depth shadow.
 @mixin glass-card($radius: 20px) {
-  border: 1px solid var(--glass-border);
   border-radius: $radius;
   background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter:         blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   box-shadow: var(--glass-shadow);
+  // Asymmetric border: bright top-left edge (light source), dim bottom-right
+  border-top:    1px solid var(--glass-border-hi);
+  border-left:   1px solid var(--glass-border-hi);
+  border-bottom: 1px solid var(--glass-border-lo);
+  border-right:  1px solid var(--glass-border-lo);
 }
 
 // ─── Rise-in animation ────────────────────────────────────────────────────────

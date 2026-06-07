@@ -60,15 +60,26 @@ $bp-lg:                992px;
   --bs-font-sans-serif: #{$font-family};
   --bs-body-font-family: var(--bs-font-sans-serif);
 
-  // Glass
-  --glass-bg:     rgba(255, 255, 255, 0.65);
-  --glass-border: rgba(255, 255, 255, 0.55);
-  --glass-blur:   20px;
-  --glass-radius: 20px;
+  // Liquid Glass
+  --glass-blur:      60px;
+  --glass-saturate:  1.8;
+  --glass-bg:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.10) 50%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+  --glass-border:    rgba(255, 255, 255, 0.68);
+  --glass-border-hi: rgba(255, 255, 255, 0.68);
+  --glass-border-lo: rgba(255, 255, 255, 0.16);
+  --glass-radius:    20px;
   --glass-shadow:
-    0 4px 6px rgba(0, 0, 0, 0.04),
-    0 12px 32px rgba(0, 0, 0, 0.09),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+    0 2px   8px  rgba(0, 0, 0, 0.04),
+    0 8px  24px  rgba(0, 0, 0, 0.08),
+    0 20px 64px  rgba(0, 0, 0, 0.06),
+    inset 0  1px 0 rgba(255, 255, 255, 0.90),
+    inset 0 -1px 0 rgba(0,   0,   0,   0.03);
 }
 
 [data-bs-theme="dark"] {
@@ -89,11 +100,23 @@ $bp-lg:                992px;
 
   --shadow-card: 0 18px 38px rgba(0, 0, 0, 0.28);
 
-  // Glass
-  --glass-bg:     rgba(16, 24, 20, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.10);
+  // Liquid Glass (dark)
+  --glass-blur:      60px;
+  --glass-saturate:  2.0;
+  --glass-bg:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+  --glass-border:    rgba(255, 255, 255, 0.26);
+  --glass-border-hi: rgba(255, 255, 255, 0.26);
+  --glass-border-lo: rgba(255, 255, 255, 0.05);
   --glass-shadow:
-    0 4px 6px rgba(0, 0, 0, 0.25),
-    0 12px 32px rgba(0, 0, 0, 0.45),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    0 2px   8px  rgba(0, 0, 0, 0.22),
+    0 8px  28px  rgba(0, 0, 0, 0.40),
+    0 24px 80px  rgba(0, 0, 0, 0.54),
+    inset 0  1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(0,   0,   0,   0.22);
 }

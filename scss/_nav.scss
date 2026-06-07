@@ -11,11 +11,15 @@
   gap: 10px;
   padding: 10px;
   padding-bottom: calc(10px + env(safe-area-inset-bottom));
-  border: 1px solid var(--glass-border);
   border-radius: var(--glass-radius);
   background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter:         blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   box-shadow: var(--glass-shadow);
+  border-top:    1px solid var(--glass-border-hi);
+  border-left:   1px solid var(--glass-border-hi);
+  border-right:  1px solid var(--glass-border-hi);
+  border-bottom: 1px solid var(--glass-border-lo);
 }
 
 .nav__tab {
