@@ -24,10 +24,26 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.key !== ' ' && e.key !== 'Enter') return;
     var active = document.activeElement;
     if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.tagName === 'BUTTON')) return;
-    var startBtn = document.getElementById('start-btn');
-    if (!startBtn || startBtn.style.display === 'none') return;
-    e.preventDefault();
-    startBtn.click();
+
+    var plateGame = document.getElementById('plate-game');
+    var cardGame = document.getElementById('card-game');
+
+    if (plateGame && !plateGame.hidden) {
+      var startBtn = document.getElementById('start-btn');
+      if (startBtn && startBtn.style.display !== 'none') {
+        e.preventDefault();
+        startBtn.click();
+      }
+      return;
+    }
+
+    if (cardGame && !cardGame.hidden) {
+      var cardStartBtn = document.getElementById('card-start-btn');
+      if (cardStartBtn && cardStartBtn.style.display !== 'none') {
+        e.preventDefault();
+        cardStartBtn.click();
+      }
+    }
   });
 });
 
@@ -267,6 +283,8 @@ export function stopGame() {
   document.getElementById('plate-container').innerHTML = '';
   document.getElementById('result-message').textContent = '';
   document.getElementById('result-message').className = '';
+  var startBtn = document.getElementById('start-btn');
+  if (startBtn) startBtn.style.display = '';
   updatePauseBtn(false);
   hideGameElements();
 }

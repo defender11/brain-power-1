@@ -6,6 +6,13 @@ const MS_PER_DAY = 86_400_000;
 const STATS_PAGE_SIZE = 10;
 
 let _statsPage = 1;
+let _statsFilter = 'all'; // 'all' | 'plate' | 'card'
+
+function getFilteredStats() {
+  const stats = loadStats().slice().reverse();
+  if (_statsFilter === 'all') return stats;
+  return stats.filter((e) => (e.gameType || 'plate') === _statsFilter);
+}
 
 function getCSSVar(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -41,6 +48,15 @@ export function initStats() {
       renderStats();
     });
   }
+
+  const filterSelect = document.getElementById('stats-filter');
+  if (filterSelect) {
+    filterSelect.addEventListener('change', () => {
+      _statsFilter = filterSelect.value;
+      _statsPage = 1;
+      renderStats();
+    });
+  }
 }
 
 var _chartDaily = null;
@@ -52,7 +68,7 @@ function renderStats() {
   if (!container) return;
 
   const lang = loadSettings().lang || 'ru';
-  const stats = loadStats().slice().reverse();
+  const stats = getFilteredStats();
   container.textContent = '';
 
   if (!stats.length) {

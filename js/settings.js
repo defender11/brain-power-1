@@ -1,5 +1,7 @@
 import { loadSettings, saveSettings } from './storage.js';
 import { stopGame } from './game.js';
+import { stopCardGame } from './games/card.js';
+import { showHub } from './game-hub.js';
 import { navigateTo } from './nav.js';
 import { renderAlphabet } from './alphabet.js';
 import { COUNTRIES } from './data.js';
@@ -20,7 +22,8 @@ export function initSettings() {
 
     renderAlphabet();
     stopGame();
-    showStartButton();
+    stopCardGame();
+    showHub();
     navigateTo('game');
 
     const country = COUNTRIES[settings.country];
@@ -67,11 +70,4 @@ function readSettingsForm(form) {
   });
 
   return settings;
-}
-
-function showStartButton() {
-  const startButton = document.getElementById('start-btn');
-  if (startButton) {
-    startButton.style.display = '';
-  }
 }

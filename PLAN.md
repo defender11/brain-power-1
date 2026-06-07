@@ -212,6 +212,12 @@ renderCharts()          → void   ← новое
 | 91 | **[ДИЗАЙН]** Типографика и переходы: font-family `-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif` в `_variables.scss`; section transitions в `nav.js` — добавить `.section--entering` класс с `opacity 0 + scale(0.98)` → `opacity 1 + scale(1)` (200ms ease-out) | `scss/_variables.scss`, `scss/_base.scss`, `js/nav.js` | Я | medium | done |
 | 92 | **[РЕВЬЮ]** `_stats.scss`: `.chart-card` использует `@include m.card-base(20px)` вместо `glass-card` — заменить на `@include m.glass-card(20px)` и убрать дублирующие переопределения `background`, `border-color`, `box-shadow` (они уже в миксине) | `scss/_stats.scss` | Codex | low | done |
 | 93 | **[РЕВЬЮ]** `.stats-chip` определён в `_stats.scss` но не используется в `stats.js` — подключить в `renderStats()`: добавить summary-блок с карточками «Лучшая серия», «Среднее время правильного ответа», «Любимое время суток» с классами `stats-chip stats-chip--success/danger/warning` | `scss/_stats.scss`, `js/stats.js` | Codex | medium | done |
+| 94 | **[GAME HUB]** Раздел «Играть» → хаб выбора игры: две карточки (Номерные знаки / Банковские карты), клик запускает нужную игру; кнопка «Назад» возвращает в хаб. DOM: `#game-hub`, `#plate-game`, `#card-game`. | `index.html`, `js/game-hub.js`, `scss/_game.scss` | Claude | high | done |
+| 95 | **[CARD GAME]** Новая игра «Банковские карты»: показ 16-значного номера N секунд → скрытие → 4 поля ввода по 4 цифры с авто-переходом → проверка → результат. Space/Enter стартует следующий раунд. | `js/games/card.js` | Claude | high | done |
+| 96 | **[SETTINGS]** Настройки разбиты на вкладки: 🚗 Номерные знаки / 💳 Банковские карты / ⚙️ Общие. Новые поля карточной игры: время показа, поведение при верном/неверном. | `index.html`, `js/settings.js`, `js/data.js` | Claude | high | done |
+| 97 | **[STATS]** Фильтр в статистике: select «Все / Номерные знаки / Банковские карты». История и графики фильтруются по `gameType`. Старые записи без `gameType` → default `'plate'`. | `js/stats.js`, `index.html` | Claude | high | done |
+| 98 | **[i18n]** Новые ключи: hub.*, card.*, settings.tab*, stats.filter* на RU и EN. | `js/i18n.js` | Claude | medium | done |
+| 99 | **[SCSS]** Стили: `.game-hub__grid`, `.game-card-btn`, `.bank-card`, `.bank-card__number`, `.card-inputs`, `.card-group-input`. | `scss/_game.scss` | Claude | medium | done |
 
 ---
 

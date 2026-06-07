@@ -6,6 +6,8 @@ import { initSettings } from './settings.js';
 import { initStats } from './stats.js';
 import { initAlphabet, renderAlphabet } from './alphabet.js';
 import { applyTranslations } from './i18n.js';
+import { initGameHub } from './game-hub.js';
+import { initCardGame } from './games/card.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const settings = loadSettings();
@@ -15,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initSettings();
   initStats();
   initAlphabet();
+  initGameHub();
+  initCardGame();
   initClock();
   initLangSelector();
 });

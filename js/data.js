@@ -64,22 +64,29 @@ export const COUNTRIES = {
 // ─── Default settings ─────────────────────────────────────────────────────────
 
 export const DEFAULT_SETTINGS = {
+  // Plate game
   timer: 15,
   showLetterValues: true,
   country: 'ru',
-  lang: 'ru',
   onCorrect: 'show-result',  // 'next' | 'show-result' | 'wait'
   onWrong: 'show-answer',    // 'show-answer' | 'next' | 'retry'
   regionMode: 'real',        // 'real' | 'random'
   plateStyle: 'stylized',    // 'stylized' | 'gost'
+  // Card game
+  cardMemoryTime: 7,         // seconds to show the card
+  cardOnCorrect: 'next',     // 'next' | 'show-result'
+  cardOnWrong: 'show-answer', // 'show-answer' | 'next'
+  // General
+  lang: 'ru',
   theme: 'dark',             // 'light' | 'dark'
 };
 
 // ─── Stats entry factory ──────────────────────────────────────────────────────
 
-export function createStatsEntry({ country, plate, userAnswer, correctAnswer, result, timeSpent }) {
+export function createStatsEntry({ gameType = 'plate', country, plate, userAnswer, correctAnswer, result, timeSpent }) {
   return {
     date: new Date().toISOString(),
+    gameType,   // 'plate' | 'card'
     country,
     plate,
     userAnswer,

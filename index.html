@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Brain Power — тренировка устного счёта на автомобильных номерах. Складывай цифры и значения букв быстрее таймера.">
+    <meta name="description" content="Brain Power — тренировка мозга: номерные знаки и банковские карты.">
     <meta name="theme-color" content="#1d7a5d" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#111714" media="(prefers-color-scheme: dark)">
     <title>Brain Power</title>
@@ -39,126 +39,267 @@
           <option value="en">🇬🇧 EN</option>
         </select>
       </div>
+
+      <!-- ═══ GAME SECTION ═══ -->
       <section id="game" class="container section section--game d-flex flex-column align-items-center gap-4" aria-labelledby="game-title">
         <div class="hero text-center">
           <span class="hero__eyebrow">Focus Mode</span>
           <h1 id="game-title" class="hero__title">Brain Power</h1>
-          <p class="hero__lead" data-i18n="game.lead">Складывай цифры и значения букв без пауз и лишнего шума.</p>
+          <p class="hero__lead" data-i18n="hub.lead">Выбери режим тренировки.</p>
         </div>
-        <div class="focus-card">
-          <div class="d-flex justify-content-end mb-3">
-            <button id="pause-btn" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Поставить игру на паузу" aria-pressed="false" style="display: none;">
-              <i class="bi bi-pause-fill" aria-hidden="true"></i>
+
+        <!-- Hub -->
+        <div id="game-hub" class="w-100">
+          <div class="game-hub__grid">
+            <button class="game-card-btn" type="button" data-game="plate">
+              <i class="bi bi-car-front-fill game-card-btn__icon" aria-hidden="true"></i>
+              <span class="game-card-btn__title" data-i18n="hub.plateTitle">Номерные знаки</span>
+              <span class="game-card-btn__desc" data-i18n="hub.plateDesc">Складывай цифры и буквы быстрее таймера.</span>
+            </button>
+            <button class="game-card-btn" type="button" data-game="card">
+              <i class="bi bi-credit-card-fill game-card-btn__icon" aria-hidden="true"></i>
+              <span class="game-card-btn__title" data-i18n="hub.cardTitle">Банковские карты</span>
+              <span class="game-card-btn__desc" data-i18n="hub.cardDesc">Запомни 16-значный номер за несколько секунд.</span>
             </button>
           </div>
-          <div id="plate-container" class="focus-card__plate"></div>
-          <div class="progress timer" style="display: none;">
-            <div id="timer-bar"></div>
-          </div>
-          <div id="timer-display" class="display-6 fw-bold text-center" style="display: none;"></div>
-          <div class="input-group input-group-lg answer" style="display: none;">
-            <input id="answer-input" class="form-control text-center fw-bold" type="text" inputmode="numeric" autocomplete="off"
-              placeholder="Ответ" aria-label="Введите сумму цифр и букв номера"
-              data-i18n-ph="game.placeholder">
-            <button id="submit-btn" class="btn btn-primary" type="button" data-i18n="game.check">Проверить</button>
-          </div>
-          <div id="result-message" class="fw-bold text-center" role="status" aria-live="polite"></div>
-          <button id="start-btn" class="btn btn-primary btn-lg w-100 mt-2" type="button">
-            <i class="bi bi-play-fill me-2" aria-hidden="true"></i><span data-i18n="game.start">Начать игру</span>
-            <span class="d-block small opacity-50 fw-normal mt-1" data-i18n="game.startHint">Пробел · Enter</span>
-          </button>
         </div>
-        <div class="focus-tips w-100">
-          <div class="game-hint">
-            <span class="game-hint__icon" aria-hidden="true"><i class="bi bi-calculator"></i></span>
-            <p class="game-hint__text mb-0" data-i18n="game.hint" data-i18n-html>
-              <strong>Сумма = 3 цифры номера + значения букв.</strong> Регион не считается. Пример: А123ВС → 1 + 2 + 3 + 1 + 3 + 19 = 29.
-            </p>
+
+        <!-- Plate Game -->
+        <div id="plate-game" class="w-100 d-flex flex-column align-items-center gap-4" hidden>
+          <div class="w-100 d-flex align-items-center gap-3" style="max-width:720px">
+            <button id="plate-back-btn" class="btn btn-outline-secondary btn-sm" type="button">
+              <i class="bi bi-arrow-left me-1" aria-hidden="true"></i><span data-i18n="hub.back">Назад</span>
+            </button>
+          </div>
+          <div class="focus-card">
+            <div class="d-flex justify-content-end mb-3">
+              <button id="pause-btn" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Поставить игру на паузу" aria-pressed="false" style="display: none;">
+                <i class="bi bi-pause-fill" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="plate-container" class="focus-card__plate"></div>
+            <div class="progress timer" style="display: none;">
+              <div id="timer-bar"></div>
+            </div>
+            <div id="timer-display" class="display-6 fw-bold text-center" style="display: none;"></div>
+            <div class="input-group input-group-lg answer" style="display: none;">
+              <input id="answer-input" class="form-control text-center fw-bold" type="text" inputmode="numeric" autocomplete="off"
+                placeholder="Ответ" aria-label="Введите сумму цифр и букв номера"
+                data-i18n-ph="game.placeholder">
+              <button id="submit-btn" class="btn btn-primary" type="button" data-i18n="game.check">Проверить</button>
+            </div>
+            <div id="result-message" class="fw-bold text-center" role="status" aria-live="polite"></div>
+            <button id="start-btn" class="btn btn-primary btn-lg w-100 mt-2" type="button">
+              <i class="bi bi-play-fill me-2" aria-hidden="true"></i><span data-i18n="game.start">Начать игру</span>
+              <span class="d-block small opacity-50 fw-normal mt-1" data-i18n="game.startHint">Пробел · Enter</span>
+            </button>
+          </div>
+          <div class="focus-tips w-100">
+            <div class="game-hint">
+              <span class="game-hint__icon" aria-hidden="true"><i class="bi bi-calculator"></i></span>
+              <p class="game-hint__text mb-0" data-i18n="game.hint" data-i18n-html>
+                <strong>Сумма = 3 цифры номера + значения букв.</strong> Регион не считается. Пример: А123ВС → 1 + 2 + 3 + 1 + 3 + 19 = 29.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Game -->
+        <div id="card-game" class="w-100 d-flex flex-column align-items-center gap-4" hidden>
+          <div class="w-100 d-flex align-items-center gap-3" style="max-width:720px">
+            <button id="card-back-btn" class="btn btn-outline-secondary btn-sm" type="button">
+              <i class="bi bi-arrow-left me-1" aria-hidden="true"></i><span data-i18n="hub.back">Назад</span>
+            </button>
+            <span class="fw-semibold" data-i18n="hub.cardTitle">Банковские карты</span>
+          </div>
+          <div class="focus-card">
+            <!-- Show phase -->
+            <div id="card-show-phase" hidden>
+              <p class="text-center text-body-secondary small mb-3" data-i18n="card.memorize">Запомни номер карты</p>
+              <div class="bank-card mb-3">
+                <div id="card-number-display" class="bank-card__number"></div>
+              </div>
+              <div class="progress timer mb-2">
+                <div id="card-timer-bar"></div>
+              </div>
+              <div id="card-countdown" class="text-center fw-bold text-body-secondary"></div>
+            </div>
+
+            <!-- Input phase -->
+            <div id="card-input-phase" hidden>
+              <p class="text-center text-body-secondary small mb-3" data-i18n="card.type">Введи номер карты</p>
+              <div class="card-inputs mb-3">
+                <input class="form-control form-control-lg text-center fw-bold card-group-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" data-i18n-ph="card.placeholder" autocomplete="off">
+                <input class="form-control form-control-lg text-center fw-bold card-group-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" data-i18n-ph="card.placeholder" autocomplete="off">
+                <input class="form-control form-control-lg text-center fw-bold card-group-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" data-i18n-ph="card.placeholder" autocomplete="off">
+                <input class="form-control form-control-lg text-center fw-bold card-group-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" data-i18n-ph="card.placeholder" autocomplete="off">
+              </div>
+              <button id="card-submit-btn" class="btn btn-primary w-100" type="button" data-i18n="card.check">Проверить</button>
+            </div>
+
+            <!-- Result -->
+            <div id="card-result" class="fw-bold text-center mt-3" role="status" aria-live="polite"></div>
+
+            <!-- Start -->
+            <button id="card-start-btn" class="btn btn-primary btn-lg w-100 mt-3" type="button">
+              <i class="bi bi-play-fill me-2" aria-hidden="true"></i><span data-i18n="card.start">Начать</span>
+              <span class="d-block small opacity-50 fw-normal mt-1" data-i18n="card.startHint">Пробел · Enter</span>
+            </button>
           </div>
         </div>
       </section>
 
+      <!-- ═══ SETTINGS SECTION ═══ -->
       <section id="settings" class="container section" aria-labelledby="settings-title" hidden>
         <div class="section-heading">
           <span class="section-heading__eyebrow">Control</span>
           <h1 id="settings-title" class="section-heading__title" data-i18n="settings.title">Настройки</h1>
           <p class="section-heading__text" data-i18n="settings.lead">Собери свой режим тренировки и сразу вернись в раунд.</p>
         </div>
-        <form id="settings-form" class="row g-3 settings-grid">
-          <div class="col-12 col-md-6">
-            <div class="panel h-100">
-              <label class="form-label" for="input-timer" data-i18n="settings.timer">Таймер</label>
-              <input id="input-timer" class="form-control" data-key="timer" type="number" min="5" max="60" step="5">
-            </div>
-          </div>
+        <form id="settings-form">
+          <ul class="nav nav-tabs mb-4" id="settings-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="tab-plate-btn" type="button" role="tab"
+                data-bs-toggle="tab" data-bs-target="#tab-plate"
+                aria-controls="tab-plate" aria-selected="true">
+                <span data-i18n="settings.tabPlate">Номерные знаки</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-card-btn" type="button" role="tab"
+                data-bs-toggle="tab" data-bs-target="#tab-card"
+                aria-controls="tab-card" aria-selected="false">
+                <span data-i18n="settings.tabCard">Банковские карты</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-general-btn" type="button" role="tab"
+                data-bs-toggle="tab" data-bs-target="#tab-general"
+                aria-controls="tab-general" aria-selected="false">
+                <span data-i18n="settings.tabGeneral">Общие</span>
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content" id="settings-tab-content">
 
-          <div class="col-12">
-            <div class="panel h-100">
-              <div class="form-check form-switch">
-                <input id="input-show-letter-values" class="form-check-input" data-key="showLetterValues" type="checkbox">
-                <label class="form-check-label" for="input-show-letter-values" data-i18n="settings.showLetterValues">Показывать номера алфавита</label>
+            <!-- Plate tab -->
+            <div id="tab-plate" class="tab-pane fade show active" role="tabpanel" aria-labelledby="tab-plate-btn" tabindex="0">
+              <div class="row g-3 settings-grid">
+                <div class="col-12 col-md-6">
+                  <div class="panel h-100">
+                    <label class="form-label" for="input-timer" data-i18n="settings.timer">Таймер</label>
+                    <input id="input-timer" class="form-control" data-key="timer" type="number" min="5" max="60" step="5">
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="panel h-100">
+                    <div class="form-check form-switch">
+                      <input id="input-show-letter-values" class="form-check-input" data-key="showLetterValues" type="checkbox">
+                      <label class="form-check-label" for="input-show-letter-values" data-i18n="settings.showLetterValues">Показывать номера алфавита</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="panel h-100">
+                    <label class="form-label" for="input-on-correct" data-i18n="settings.onCorrect">Если верно</label>
+                    <select id="input-on-correct" class="form-select" data-key="onCorrect">
+                      <option value="next" data-i18n="settings.onCorrect_next">Сразу следующий</option>
+                      <option value="show-result" data-i18n="settings.onCorrect_showResult">Показать результат</option>
+                      <option value="wait" data-i18n="settings.onCorrect_wait">Ждать кнопку</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="panel h-100">
+                    <label class="form-label" for="input-on-wrong" data-i18n="settings.onWrong">Если ошибка</label>
+                    <select id="input-on-wrong" class="form-select" data-key="onWrong">
+                      <option value="show-answer" data-i18n="settings.onWrong_showAnswer">Показать ответ</option>
+                      <option value="next" data-i18n="settings.onWrong_next">Следующий</option>
+                      <option value="retry" data-i18n="settings.onWrong_retry">Ещё попытка</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="panel h-100">
+                    <label class="form-label" for="input-region-mode" data-i18n="settings.regionMode">Регион</label>
+                    <select id="input-region-mode" class="form-select" data-key="regionMode">
+                      <option value="real" data-i18n="settings.regionMode_real">Реальные коды РФ</option>
+                      <option value="random" data-i18n="settings.regionMode_random">Случайные цифры</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="panel h-100">
+                    <label class="form-label" for="input-plate-style" data-i18n="settings.plateStyle">Стиль номера</label>
+                    <select id="input-plate-style" class="form-select" data-key="plateStyle">
+                      <option value="stylized" data-i18n="settings.plateStyle_stylized">Стилизованный</option>
+                      <option value="gost" data-i18n="settings.plateStyle_gost">По ГОСТу</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card tab -->
+            <div id="tab-card" class="tab-pane fade" role="tabpanel" aria-labelledby="tab-card-btn" tabindex="0">
+              <div class="row g-3 settings-grid">
+                <div class="col-12 col-md-6">
+                  <div class="panel h-100">
+                    <label class="form-label" for="input-card-memory-time" data-i18n="settings.cardMemoryTime">Время показа (с)</label>
+                    <input id="input-card-memory-time" class="form-control" data-key="cardMemoryTime" type="number" min="3" max="30" step="1">
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="panel h-100">
+                    <label class="form-label" for="input-card-on-correct" data-i18n="settings.cardOnCorrect">Если верно</label>
+                    <select id="input-card-on-correct" class="form-select" data-key="cardOnCorrect">
+                      <option value="next" data-i18n="settings.onCorrect_next">Сразу следующий</option>
+                      <option value="show-result" data-i18n="settings.onCorrect_showResult">Показать результат</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="panel h-100">
+                    <label class="form-label" for="input-card-on-wrong" data-i18n="settings.cardOnWrong">Если ошибка</label>
+                    <select id="input-card-on-wrong" class="form-select" data-key="cardOnWrong">
+                      <option value="show-answer" data-i18n="settings.onWrong_showAnswer">Показать ответ</option>
+                      <option value="next" data-i18n="settings.onWrong_next">Следующий</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- General tab -->
+            <div id="tab-general" class="tab-pane fade" role="tabpanel" aria-labelledby="tab-general-btn" tabindex="0">
+              <div class="row g-3 settings-grid">
+                <div class="col-12 col-md-6">
+                  <div class="panel h-100">
+                    <label class="form-label" for="input-theme" data-i18n="settings.theme">Тема</label>
+                    <select id="input-theme" class="form-select" data-key="theme">
+                      <option value="light" data-i18n="settings.theme_light">Светлая</option>
+                      <option value="dark" data-i18n="settings.theme_dark">Тёмная</option>
+                    </select>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="col-12 col-md-6">
-            <div class="panel h-100">
-              <label class="form-label" for="input-on-correct" data-i18n="settings.onCorrect">Если верно</label>
-              <select id="input-on-correct" class="form-select" data-key="onCorrect">
-                <option value="next" data-i18n="settings.onCorrect_next">Сразу следующий</option>
-                <option value="show-result" data-i18n="settings.onCorrect_showResult">Показать результат</option>
-                <option value="wait" data-i18n="settings.onCorrect_wait">Ждать кнопку</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6">
-            <div class="panel h-100">
-              <label class="form-label" for="input-on-wrong" data-i18n="settings.onWrong">Если ошибка</label>
-              <select id="input-on-wrong" class="form-select" data-key="onWrong">
-                <option value="show-answer" data-i18n="settings.onWrong_showAnswer">Показать ответ</option>
-                <option value="next" data-i18n="settings.onWrong_next">Следующий</option>
-                <option value="retry" data-i18n="settings.onWrong_retry">Ещё попытка</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6">
-            <div class="panel h-100">
-              <label class="form-label" for="input-region-mode" data-i18n="settings.regionMode">Регион</label>
-              <select id="input-region-mode" class="form-select" data-key="regionMode">
-                <option value="real" data-i18n="settings.regionMode_real">Реальные коды РФ</option>
-                <option value="random" data-i18n="settings.regionMode_random">Случайные цифры</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6">
-            <div class="panel h-100">
-              <label class="form-label" for="input-plate-style" data-i18n="settings.plateStyle">Стиль номера</label>
-              <select id="input-plate-style" class="form-select" data-key="plateStyle">
-                <option value="stylized" data-i18n="settings.plateStyle_stylized">Стилизованный</option>
-                <option value="gost" data-i18n="settings.plateStyle_gost">По ГОСТу</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-6">
-            <div class="panel h-100">
-              <label class="form-label" for="input-theme" data-i18n="settings.theme">Тема</label>
-              <select id="input-theme" class="form-select" data-key="theme">
-                <option value="light" data-i18n="settings.theme_light">Светлая</option>
-                <option value="dark" data-i18n="settings.theme_dark">Тёмная</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="col-12 d-flex justify-content-end">
+          <div class="d-flex justify-content-end mt-4">
             <button class="btn btn-primary btn-lg px-4" type="submit" data-i18n="settings.save">Сохранить</button>
           </div>
         </form>
       </section>
 
+      <!-- ═══ STATS SECTION ═══ -->
       <section id="stats" class="container section" aria-labelledby="stats-title" hidden>
         <div class="section-heading">
           <span class="section-heading__eyebrow">Review</span>
@@ -171,7 +312,14 @@
               <h2 class="h5 mb-1" data-i18n="stats.historyTitle">История и графики</h2>
               <p class="text-body-secondary mb-0" data-i18n="stats.historyLead">Следи за ответами, временем и сериями по дням и месяцам.</p>
             </div>
-            <button id="clear-stats-btn" class="btn btn-outline-danger btn-sm" type="button" data-i18n="stats.clear">Очистить</button>
+            <div class="d-flex align-items-center gap-2">
+              <select id="stats-filter" class="form-select form-select-sm w-auto">
+                <option value="all" data-i18n="stats.filterAll">Все игры</option>
+                <option value="plate" data-i18n="stats.filterPlate">Номерные знаки</option>
+                <option value="card" data-i18n="stats.filterCard">Банковские карты</option>
+              </select>
+              <button id="clear-stats-btn" class="btn btn-outline-danger btn-sm" type="button" data-i18n="stats.clear">Очистить</button>
+            </div>
           </div>
           <ul class="nav nav-tabs mb-3" id="stats-tabs" role="tablist">
             <li class="nav-item" role="presentation">
@@ -209,6 +357,7 @@
         </div>
       </section>
 
+      <!-- ═══ ALPHABET SECTION ═══ -->
       <section id="alphabet" class="container section" aria-labelledby="alphabet-title" hidden>
         <div class="section-heading">
           <span class="section-heading__eyebrow">Reference</span>

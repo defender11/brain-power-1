@@ -1,5 +1,21 @@
 export const TRANSLATIONS = {
   ru: {
+    hub: {
+      lead: 'Выбери режим тренировки.',
+      plateTitle: 'Номерные знаки',
+      plateDesc: 'Складывай цифры и буквы быстрее таймера.',
+      cardTitle: 'Банковские карты',
+      cardDesc: 'Запомни 16-значный номер за несколько секунд.',
+      back: 'Назад',
+    },
+    card: {
+      start: 'Начать',
+      startHint: 'Пробел · Enter',
+      memorize: 'Запомни номер карты',
+      type: 'Введи номер карты',
+      check: 'Проверить',
+      placeholder: '0000',
+    },
     nav: {
       game: 'Играть',
       settings: 'Настройки',
@@ -23,6 +39,12 @@ export const TRANSLATIONS = {
     settings: {
       title: 'Настройки',
       lead: 'Собери свой режим тренировки и сразу вернись в раунд.',
+      tabPlate: 'Номерные знаки',
+      tabCard: 'Банковские карты',
+      tabGeneral: 'Общие',
+      cardMemoryTime: 'Время показа (с)',
+      cardOnCorrect: 'Если верно',
+      cardOnWrong: 'Если ошибка',
       timer: 'Таймер',
       showLetterValues: 'Показывать номера алфавита',
       onCorrect: 'Если верно',
@@ -69,6 +91,9 @@ export const TRANSLATIONS = {
       answer: 'Ответ',
       page: 'Страница {n} из {m}',
       unknownDate: 'Дата неизвестна',
+      filterAll: 'Все игры',
+      filterPlate: 'Номерные знаки',
+      filterCard: 'Банковские карты',
     },
     alphabet: {
       title: 'Алфавит',
@@ -86,6 +111,22 @@ export const TRANSLATIONS = {
   },
 
   en: {
+    hub: {
+      lead: 'Choose your training mode.',
+      plateTitle: 'License Plates',
+      plateDesc: 'Sum digits and letters faster than the timer.',
+      cardTitle: 'Bank Cards',
+      cardDesc: 'Memorise a 16-digit card number in seconds.',
+      back: 'Back',
+    },
+    card: {
+      start: 'Start',
+      startHint: 'Space · Enter',
+      memorize: 'Memorise the card number',
+      type: 'Enter the card number',
+      check: 'Check',
+      placeholder: '0000',
+    },
     nav: {
       game: 'Play',
       settings: 'Settings',
@@ -109,6 +150,12 @@ export const TRANSLATIONS = {
     settings: {
       title: 'Settings',
       lead: 'Configure your training mode and get back to the round.',
+      tabPlate: 'License Plates',
+      tabCard: 'Bank Cards',
+      tabGeneral: 'General',
+      cardMemoryTime: 'Show duration (s)',
+      cardOnCorrect: 'On correct',
+      cardOnWrong: 'On wrong',
       timer: 'Timer',
       showLetterValues: 'Show alphabet values',
       onCorrect: 'On correct',
@@ -155,6 +202,9 @@ export const TRANSLATIONS = {
       answer: 'Answer',
       page: 'Page {n} of {m}',
       unknownDate: 'Unknown date',
+      filterAll: 'All games',
+      filterPlate: 'License Plates',
+      filterCard: 'Bank Cards',
     },
     alphabet: {
       title: 'Alphabet',
