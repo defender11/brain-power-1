@@ -46,6 +46,8 @@ function generateCard() {
 
 export function startCardRound(settings) {
   stopCardGame();
+  const startBtn = document.getElementById('card-start-btn');
+  if (startBtn) startBtn.style.display = 'none';
 
   const groups = generateCard();
   const seconds = Number(settings.cardMemoryTime) || 7;
